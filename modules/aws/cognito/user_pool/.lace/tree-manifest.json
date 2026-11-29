@@ -1,6 +1,11 @@
 {
-  "treeHash": "0a824910d84798f0de8b8917290df13c8e63dc4cde06e34109680da6fbe8922a",
+  "treeHash": "c726f1a2690915a49779c934821ef101e55609eff17d5d0cc87ac4adda8c37d2",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 450,
+      "sha256": "88f14f81ce0890d0445a03d9428b1b88cf5f30ce8f09ec42de66abba63875a66"
+    },
     {
       "rel": "aws_cognito_user_pool_this/main.tf",
       "size": 1219,
@@ -28,8 +33,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 817,
-      "sha256": "daee5d98c4c6841fd71ba7d4ea1ecd9fdcb0985b5bbdd773d3e1139579ffbbf2"
+      "size": 373,
+      "sha256": "0512324a9f5b401bf2ca76f2c9f8ec943d0f51697a044ce1a4fae2b60e0e2bb2"
     },
     {
       "rel": "outputs.tf",

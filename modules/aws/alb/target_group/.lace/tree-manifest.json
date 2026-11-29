@@ -1,6 +1,11 @@
 {
-  "treeHash": "ca1f4a8d07649df88d8dccfb66961344cfbb099e19994d635a7ae9279d8987dc",
+  "treeHash": "22e2fe23680971716ca3836056c74788cf3a5dd2b1d2734b22a607b5c45c5fe5",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 450,
+      "sha256": "4437a73a39420bfdf1101a217492fec1c2c74a1aa6d37c4a2ac2873ae5a33ecc"
+    },
     {
       "rel": "aws_lb_target_group_this/main.tf",
       "size": 952,
@@ -23,8 +28,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 1125,
-      "sha256": "c58643f35a8ee760e6162ec6fbb02bdd89890a9ab6775583534b3d8db53fa328"
+      "size": 382,
+      "sha256": "b5dd3b72357808df6534bb6816b64d8dbd3ff1e15ae078df579f15c159f5f4be"
     },
     {
       "rel": "outputs.tf",

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "4",
-  "treeHash": "22c010b63101bd2987295f573017fe5701e4ec6d2e8ea83c0e140d3e1590b138",
+  "treeHash": "73bcca7ca2e043f6f97e001a3db1b8011ad11bd8b66e0a438fe90d043f7ce6d2",
   "verdict": "already-lace-style",
-  "certifierVersion": "v2.66.0",
+  "certifierVersion": "v2.68.0",
   "bundle": {
     "length": 6739,
     "sha256": "1e95ce9398e6f2252d1224daaae518fc20c4f715b21e04a9a614cdd164bb17ce"

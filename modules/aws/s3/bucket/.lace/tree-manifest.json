@@ -1,6 +1,11 @@
 {
-  "treeHash": "13117a4422ad045f6c8ee0c0000a97fdc72019bd4efa0b1660c8bdf937e4f2c4",
+  "treeHash": "90498629d04b4e880e01244a54fa8362f33dac4d3b33e78e48c0bbd82cea3aaf",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 464,
+      "sha256": "7853703bc21e2b6c18264b2b1ed0e399c4e9eab08b9bb0dfb99ec9354fb7e306"
+    },
     {
       "rel": "aws_s3_bucket_cors_configuration_this/main.tf",
       "size": 531,
@@ -103,8 +108,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 1169,
-      "sha256": "4e6d3c843fcf9df30ec9253f229371233878f15c81af4d633fa131747c884e0a"
+      "size": 383,
+      "sha256": "38575e7b38a9bac0adf1bf55f383e67834d906f1652fd071b4d20c85512f07a3"
     },
     {
       "rel": "outputs.tf",

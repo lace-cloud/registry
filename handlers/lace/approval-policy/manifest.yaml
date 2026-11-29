@@ -2,9 +2,9 @@ apiVersion: '1'
 axis: handler
 author: lace
 name: approval-policy
-version: v1.0.1
+version: v1.0.2
 displayName: Approval Policy
-description: Pre-apply approval gate. Resolves the approval ladder (auto-apply, lightweight audit, awaiting approval, blocked) over an ordered rules document and gates the Run at pre_apply.
+description: Pre-apply approval gate. Resolves the approval ladder (auto-apply, lightweight audit, approval required, blocked) over an ordered rules document and gates the Run at pre_apply.
 categories:
   - governance
   - gating
