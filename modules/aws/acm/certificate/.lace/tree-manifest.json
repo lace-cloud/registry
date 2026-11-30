@@ -1,6 +1,11 @@
 {
-  "treeHash": "c23faf3a652ddaa522274f528cfa8a41b5e36e0fb1e02e669612ef4cb5cf24c6",
+  "treeHash": "2dcb92e9d62d386122e710f1b3e3136ba900a24e8dd88abce24a9aafd7a85ccc",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 414,
+      "sha256": "6f66558853ba662836c0e5c2801d35f5267dd9465dd7f842f41250e8b5fb5a0a"
+    },
     {
       "rel": "aws_acm_certificate_this/main.tf",
       "size": 318,
@@ -28,8 +33,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 742,
-      "sha256": "be4c782a77b4335235af010f22dcc370a162e8c96fe22f8aee7cf03c45eecb84"
+      "size": 341,
+      "sha256": "8ebc7cac3417f40dfc57fd80f3a7185b6c0280df4480ddb7b3b32c76b0027653"
     },
     {
       "rel": "outputs.tf",

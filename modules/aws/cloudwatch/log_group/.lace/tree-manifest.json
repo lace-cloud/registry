@@ -1,6 +1,11 @@
 {
-  "treeHash": "928cf3260880d86fe6eb32e5e706f345201e6111302e99e48e901b2f767d149b",
+  "treeHash": "a996a51fdcabb7111122eae65f429daa2abe640dc505a07ae758d0c6f907bbbc",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 448,
+      "sha256": "14e3e296e5c51a9d1a9114ee24fc2cbf7782bc79df6748654333803dab42e1e7"
+    },
     {
       "rel": "aws_cloudwatch_log_group_this/main.tf",
       "size": 308,
@@ -23,8 +28,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 783,
-      "sha256": "9331299e8d5b67df0d375568d874bbf7f10bfeedd0d20197accc799d8a5cb571"
+      "size": 376,
+      "sha256": "df94a2b6fdbd26a23dae4cec9bfae4db3b1a46c7bd186188a0884eed83e5cb60"
     },
     {
       "rel": "outputs.tf",

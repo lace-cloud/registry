@@ -1,6 +1,11 @@
 {
-  "treeHash": "fb83ddec85b56e2e937ab0917ed63e4a382ba957d3e9629484697eea57b9d44a",
+  "treeHash": "a31d0e290f98ac5782974c8877c7cef34f2c008be4480ee9997eedcc0293fe51",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 429,
+      "sha256": "9cf80a9fab17197bf5c960299ef3d346763fed046007164dfc139de6a5c366e6"
+    },
     {
       "rel": "aws_ecs_cluster_capacity_providers_this/main.tf",
       "size": 532,
@@ -33,8 +38,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 966,
-      "sha256": "2f465e9874862ee37c97ddd62807fb3c48a82d220e42bee7d77d1c1d185d0cdc"
+      "size": 359,
+      "sha256": "d9ff3426e196342d47d18c6a192066ef1ef3f2a285061b452c1f0b2a1f4d36db"
     },
     {
       "rel": "outputs.tf",
