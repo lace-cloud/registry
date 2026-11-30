@@ -1,6 +1,11 @@
 {
-  "treeHash": "81135287ca52b6e7c773d56f97c9a9eb8f10004b1c243e2641be30a10d334178",
+  "treeHash": "fda50f9f0d2c051e4d7b170047fe0f2262beae8dbc19290520db9153be362dba",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 433,
+      "sha256": "a04ae71b755ad272a2b1656eaef0eca101b9754558d649b5d8a15d66677041bc"
+    },
     {
       "rel": "aws_route53_record_this/main.tf",
       "size": 532,
@@ -28,8 +33,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 896,
-      "sha256": "833a137bd570d584e432f7fdf29aca11f6205714712c70e9ed892bad6b4ae9ba"
+      "size": 360,
+      "sha256": "17029a51d350ced508fe23ac34670a0b1a21ce1c0430cd137be075e174db1d0c"
     },
     {
       "rel": "outputs.tf",

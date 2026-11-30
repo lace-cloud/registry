@@ -1,6 +1,11 @@
 {
-  "treeHash": "233c451e8ee026dd08037893470d6b37aa592ce34fb374f9e45de1e4f0437753",
+  "treeHash": "518c631a5fead8a3493d4e8e545ad591f7d852c1458430f4ded300fcf0021c69",
   "entries": [
+    {
+      "rel": "README.md",
+      "size": 469,
+      "sha256": "89386e5253b9f1975915bfa01c2dd1a82b3e4d9de0a6f25bfd967e03672b923d"
+    },
     {
       "rel": "aws_cloudwatch_metric_alarm_this/main.tf",
       "size": 838,
@@ -23,8 +28,8 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 1133,
-      "sha256": "1c30b1e30f6f6b2742c061099512b08c3895ad8a3a1a4c44ff1f9793f60f110d"
+      "size": 395,
+      "sha256": "a345a0d3279ab63f3f59f45a9f37745fbf7c1d2c45674a8667fd2097b0d562a0"
     },
     {
       "rel": "outputs.tf",

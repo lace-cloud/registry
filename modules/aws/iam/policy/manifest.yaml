@@ -2,13 +2,13 @@ apiVersion: '1'
 axis: module
 author: lace
 name: iam-policy
-version: v1.0.2
+version: v1.0.3
 displayName: "AWS IAM Policy"
 description: "AWS IAM policy with configurable policy document and tags"
 categories: [iam, security, permissions]
 configSchema:
   type: object
   additionalProperties: true
-authors: ["Lace Team <team@lace.cloud>"]
+authors: ["Lace Team <vijay@lace.cloud>"]
 bundle:
   system: aws

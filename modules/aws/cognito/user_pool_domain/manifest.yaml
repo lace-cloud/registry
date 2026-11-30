@@ -2,13 +2,13 @@ apiVersion: '1'
 axis: module
 author: lace
 name: cognito-user-pool-domain
-version: v1.0.2
+version: v1.0.3
 displayName: "AWS Cognito User Pool Domain"
 description: "AWS Cognito hosted UI domain for a user pool"
 categories: [cognito, auth, security]
 configSchema:
   type: object
   additionalProperties: true
-authors: ["Lace Team <team@lace.cloud>"]
+authors: ["Lace Team <vijay@lace.cloud>"]
 bundle:
   system: aws

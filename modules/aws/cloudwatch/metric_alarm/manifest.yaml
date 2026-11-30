@@ -2,13 +2,13 @@ apiVersion: '1'
 axis: module
 author: lace
 name: cloudwatch-metric-alarm
-version: v1.0.2
+version: v1.0.3
 displayName: "AWS CloudWatch Metric Alarm"
 description: "AWS CloudWatch Metric Alarm for monitoring and alerting on AWS resource metrics"
 categories: [monitoring, cloudwatch, alerting]
 configSchema:
   type: object
   additionalProperties: true
-authors: ["Lace Team <team@lace.cloud>"]
+authors: ["Lace Team <vijay@lace.cloud>"]
 bundle:
   system: aws
