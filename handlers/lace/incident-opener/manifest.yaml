@@ -2,7 +2,7 @@ apiVersion: '1'
 axis: handler
 author: lace
 name: incident-opener
-version: v1.0.1
+version: v1.0.2
 displayName: Incident Opener
 description: "Holds at most one open incident per install: a finding batch at or above the configured severity floor opens it and later batches link into it; resolves once every linked finding is resolved."
 categories:
@@ -18,6 +18,8 @@ signing:
 hooks:
   available: []
   default: []
+observedProducers:
+  - scanner
 configSchema:
   type: object
   additionalProperties: false
