@@ -1,0 +1,79 @@
+# .github/workflows/curate.yml
+name: curate
+on:
+  workflow_dispatch:
+    inputs:
+      author:
+        description: The author, as its manifests name it, whose verified badge is set or cleared
+        required: true
+        type: string
+      verified:
+        description: Set the verified badge (checked) or clear it (unchecked)
+        required: true
+        type: boolean
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    # Each Lace deployment admits a badge change only from a job whose OIDC
+    # subject is the one its curator setting names: production
+    # `repo:lace-cloud/registry:environment:curate`, the preview
+    # `repo:lace-cloud/registry:environment:curate-preview`, the subject a job
+    # in that environment carries
+    # (https://docs.github.com/en/actions/reference/security/oidc). A run from
+    # `main` targets production in `curate`, which deploys from `main` alone;
+    # any other branch targets the preview in `curate-preview`, so no run from a
+    # branch carries production's subject. The job proceeds only once one of
+    # the environment's required reviewers approves it, so no step requests a
+    # token before they do
+    # (https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments).
+    environment: ${{ github.ref_name == 'main' && 'curate' || 'curate-preview' }}
+    steps:
+      - name: Set the verified badge
+        shell: bash
+        # Inputs reach the script through env, never through an expression
+        # inside it, so an author string cannot become shell
+        # (https://docs.github.com/en/actions/reference/security/secure-use).
+        env:
+          AUTHOR: ${{ inputs.author }}
+          VERIFIED: ${{ inputs.verified }}
+          API_URL: ${{ github.ref_name == 'main' && 'https://lace.cloud' || 'https://preview.lace.cloud' }}
+        run: |
+          set -euo pipefail
+          shopt -s inherit_errexit
+
+          # request <who answers> <curl arguments...>: the answer's body on
+          # stdout; any answer but a 2xx fails the step with its status and body.
+          request() {
+            local who="$1" body status
+            shift
+            body="$(mktemp)"
+            status="$(curl -sS -o "$body" -w '%{http_code}' "$@")"
+            if [ "${status:0:1}" != 2 ]; then
+              echo "::error::${who} answered ${status}: $(cat "$body")" >&2
+              exit 1
+            fi
+            cat "$body"
+          }
+
+          # The job's ID token, for the audience Lace verifies every registry
+          # token against, from the endpoint `id-token: write` opens to the job
+          # (https://docs.github.com/en/actions/reference/security/oidc).
+          # It is never printed: this repository's run logs are public.
+          token="$(request "GitHub's OIDC token endpoint" \
+            -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=lace-cloud/registry" | jq -r '.value')"
+
+          # The author is one path segment whatever was typed; Lace decides
+          # whether it names an author.
+          author="$(jq -rn --arg author "$AUTHOR" '$author | @uri')"
+          payload="$(jq -cn --argjson verified "$VERIFIED" '{verified: $verified}')"
+
+          answer="$(request "$API_URL" -X PUT \
+            -H 'content-type: application/json' \
+            -H "x-oidc-token: ${token}" \
+            --data "$payload" \
+            "${API_URL}/api/v1/registry/authors/${author}/verified")"
+          echo "${API_URL}: ${AUTHOR} verified=${VERIFIED}: ${answer}"
