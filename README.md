@@ -32,10 +32,12 @@ module is a directory under its system's, `modules/<system>/`, holding
 |---|---|---|
 | `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against the Lace a merge would publish to (preview, https://preview.lace.cloud, for `develop`; production, https://lace.cloud, for `main`): the registry's publish validator (`lace registry validate`) on its manifest and README, a version the registry does not already hold at the manifest's identity, and for a module a `lace module validate` verdict of `already-lace-style`. |
 | `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud, with `LACE_TOKEN`; `develop` publishes to preview, https://preview.lace.cloud, with `LACE_TOKEN_PREVIEW`. |
+| `curate.yml` | a dispatch, in the `curate` environment | Sets or clears the Registry's verified badge on the `author` it names: from `main` in production, https://lace.cloud, from any other branch in preview, https://preview.lace.cloud. Anyone with write access may dispatch it, and it runs only once one of the `curate` environment's required reviewers approves it; Lace admits the change only from that environment's OIDC token. |
 
 `check.yml` and `publish.yml` are the two files the publishing guide gives every
 organization, `publish.yml` with the hand republish the `registry-publish` action
-documents; this repository runs exactly those two.
+documents; this repository runs exactly those two, and `curate.yml`, which only
+Lace's own registry has.
 
 ## Branches
 
