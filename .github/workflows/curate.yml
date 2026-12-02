@@ -17,14 +17,19 @@ permissions:
 jobs:
   curate:
     runs-on: ubuntu-latest
-    # Lace admits a badge change only from a job whose OIDC subject is
-    # `repo:lace-cloud/registry:environment:curate`, the subject a job in this
-    # environment carries
-    # (https://docs.github.com/en/actions/reference/security/oidc). The job
-    # proceeds only once one of the environment's required reviewers approves
-    # it, so no step requests a token for that subject before they do
+    # Each Lace deployment admits a badge change only from a job whose OIDC
+    # subject is the one its curator setting names: production
+    # `repo:lace-cloud/registry:environment:curate`, the preview
+    # `repo:lace-cloud/registry:environment:curate-preview`, the subject a job
+    # in that environment carries
+    # (https://docs.github.com/en/actions/reference/security/oidc). A run from
+    # `main` targets production in `curate`, which deploys from `main` alone;
+    # any other branch targets the preview in `curate-preview`, so no run from a
+    # branch carries production's subject. The job proceeds only once one of
+    # the environment's required reviewers approves it, so no step requests a
+    # token before they do
     # (https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments).
-    environment: curate
+    environment: ${{ github.ref_name == 'main' && 'curate' || 'curate-preview' }}
     steps:
       - name: Set the verified badge
         shell: bash
