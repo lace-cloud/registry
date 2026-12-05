@@ -3,11 +3,9 @@
 # pkg/registry/core/serviceaccount/storage/token.go:86, :206-208).
 locals {
   namespace = "lace"
-  accounts = merge(
-    { for name, identity in var.runtime_identities : name => identity.bindings },
-    { apply = var.apply_bindings, plan = var.plan_bindings },
-  )
-  bindings = flatten([
+  accounts = { apply = var.apply_bindings, plan = var.plan_bindings }
+  # A binding listed twice is one grant, made once.
+  bindings = distinct(flatten([
     for account, bindings in local.accounts : [
       for binding in bindings : {
         account   = account
@@ -16,7 +14,7 @@ locals {
         role      = "lace:ceiling:${binding.ceiling}"
       }
     ]
-  ])
+  ]))
 }
 resource "kubernetes_service_account_v1" "this" {
   for_each = local.accounts

@@ -4,7 +4,7 @@ author: lace
 name: team-role
 version: v1.0.0
 displayName: "Team Role"
-description: "A Lace team's Kubernetes ServiceAccounts in a cluster: one the team's Runs apply as, a read-only one a person's plan reads as, and the runtime identities its infrastructure and trusted CI jobs act as, each bound only to the cluster's ceiling roles"
+description: "A Lace team's Kubernetes ServiceAccounts in a cluster: one the team's Runs apply as and a read-only one a person's plan reads as, each bound only to the cluster's ceiling roles"
 categories: [iam, security, identity]
 configSchema:
   type: object

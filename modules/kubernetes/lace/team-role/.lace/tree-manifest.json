@@ -1,40 +1,40 @@
 {
-  "treeHash": "2119b75cf4e952c9581ec4b5f9134af4d3ba3d080760d54213fca936447dcdb3",
+  "treeHash": "1aaa7fb944801f00b0204567a3f41b92c02fd590219f683ec19fe7c6ceb75c1e",
   "entries": [
     {
       "rel": "README.md",
-      "size": 5448,
-      "sha256": "4476da29dc7b1567421ab53ea52f7b053966efcdfb42c8743f1f1e829d75de6a"
+      "size": 4370,
+      "sha256": "4ba8cdb7b4698237c2594192687aeca3020275bf43652d46d596d9685f2aac2d"
     },
     {
       "rel": "main.tf",
-      "size": 214,
-      "sha256": "6f6607a1c3cd343bd1c48c34862e72e84cc1c14b67a1d48ae44ceda8cf32a28c"
+      "size": 152,
+      "sha256": "f6c8f0d3031619c61b74be19b06b12ed9749964aa87728d5fb97a1165671d0fb"
     },
     {
       "rel": "manifest.yaml",
-      "size": 529,
-      "sha256": "473e1572fc1c6969c2127a740f31b6a9d243ec6c9c9a541594514c47ac533c3e"
+      "size": 458,
+      "sha256": "1a13d1a312400a523dd01c9343b854cdc908e0987e6f8fdd2d9a34972d6c55b1"
     },
     {
       "rel": "outputs.tf",
-      "size": 590,
-      "sha256": "7dc3f75f3bd79f644fec1014d960b3dc47d1e59fb443b243e5a58f07a19dc6fc"
+      "size": 343,
+      "sha256": "847b8c99eaf63a2b7fec205365ab8e9e673e0e5ec3684d4888f43e274018a5d4"
     },
     {
       "rel": "this/main.tf",
-      "size": 2511,
-      "sha256": "912b2e7bfa9e890c0ad2e960ca0c9152694dde9a7d96f6c0c2ee3f748954bc03"
+      "size": 2475,
+      "sha256": "0fb532010394fe6022bae7cb20dee928caddcdcb7038a61f6fb1b7747fb1c8a4"
     },
     {
       "rel": "this/outputs.tf",
-      "size": 507,
-      "sha256": "f11d688c30cf4496cae11972db1959f913b88cf2f220c3aa9b56dc611dadc70a"
+      "size": 194,
+      "sha256": "ee73e9618f043daf5d8b2216516da0c74f60d8187fbe8f752ebf0db01fe02981"
     },
     {
       "rel": "this/variables.tf",
-      "size": 427,
-      "sha256": "0b2dae3826aa86e114456369ea7a3d9e097975e5e4b6d899046eb64fb4ad7789"
+      "size": 248,
+      "sha256": "246706c40e89c34879ba731d28677ba26d4038f3c9e91777ae1020fd90b403c0"
     },
     {
       "rel": "this/versions.tf",
@@ -43,8 +43,8 @@
     },
     {
       "rel": "variables.tf",
-      "size": 1831,
-      "sha256": "ce02ff82fef14683ca4fd99c99b6ee2438dd7b386797176df28fab9ee5079662"
+      "size": 752,
+      "sha256": "99f9297d0e936d0ec8f09f801bcd10e59449c2da874b6e55c80ff3fb84e1cf23"
     },
     {
       "rel": "versions.tf",

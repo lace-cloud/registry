@@ -1,10 +1,10 @@
 {
-  "treeHash": "c82285185d5a66a22b7c8203a16ef5768360db75cf7d597d7c290bb75bf1f103",
+  "treeHash": "2aa30843a8364c955535e90e7d6f4a0b0e78820f9800fe4f026d6d4daee61be4",
   "entries": [
     {
       "rel": "README.md",
-      "size": 3681,
-      "sha256": "99e4be608994c58778acaab79e1c7d4d0630e06ae4bae37806504e6c8741eb0c"
+      "size": 3301,
+      "sha256": "5f1970bfc8e19464e8693d4d5b361a867024b6e40fbe1fe47041cb1da65da7e5"
     },
     {
       "rel": "main.tf",

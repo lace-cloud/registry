@@ -51,12 +51,8 @@ You set these two when you create the role or change its permissions:
 | `name` | string | The role's name, which Lace shows it by. It names nothing in Akamai Cloud. |
 | `scopes` | list(string) | The scopes the team's tokens stay within, each a product's `read_only` or `read_write`, as Akamai's [OAuth reference](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) lists them. |
 
-Lace offers only scopes within the stored token's, and refuses any other, any
-`account:` scope, and `lke:read_write` without `events:read_only`: destroying
-an LKE cluster waits until the account's events show each of its nodes deleted
-([terraform-provider-linode v4.10.0, `deleteResource`](https://github.com/linode/terraform-provider-linode/blob/v4.10.0/linode/lke/resource.go)),
-and listing events takes `events:read_only`
-([List events](https://techdocs.akamai.com/linode-api/reference/get-events)).
+Lace offers only scopes within the stored token's, and refuses a list its
+rules for a team's role refuse, naming the rule.
 
 ## Outputs
 
