@@ -6,7 +6,7 @@ variable "apply_bindings" {
   }))
 }
 variable "plan_bindings" {
-  description = "The ceilings the account a plan on a person's machine reads as holds, bound as apply_bindings are. Each ceiling only reads."
+  description = "The ceilings the account a plan on a person's machine reads as holds, bound as apply_bindings are."
   type = list(object({
     ceiling   = string
     namespace = string

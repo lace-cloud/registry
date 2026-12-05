@@ -3,6 +3,6 @@ variable "name" {
   type        = string
 }
 variable "scopes" {
-  description = "The scopes each token Lace mints for the team's jobs stays within, as Lace admits them for the account: each inside the scopes of the token the account's restricted Lace user made."
+  description = "The scopes each token Lace mints for the team's jobs stays within, each inside the scopes of the token the account's restricted Lace user made."
   type        = list(string)
 }

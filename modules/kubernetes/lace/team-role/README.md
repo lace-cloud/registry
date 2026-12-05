@@ -28,7 +28,7 @@ so the ServiceAccount and its Secrets sit together there.
 - **The apply account**, `lace/team-<team_id>-apply`, which the team's Runs
   apply as, holding each of `apply_bindings`.
 - **The plan account**, `lace/team-<team_id>-plan`, which a plan on a person's
-  machine reads as, holding each of `plan_bindings`. Its ceilings only read.
+  machine reads as, holding each of `plan_bindings`.
 
 Each binding gives its ServiceAccount one of the cluster's ceilings, the
 ClusterRole `lace:ceiling:<ceiling>` an org admin set when connecting the
@@ -63,9 +63,9 @@ You set these two when you create the role or change its permissions:
 | `apply_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the apply account holds, each in a namespace, or across the cluster with `namespace` null. |
 | `plan_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the plan account holds, bound the same way. |
 
-Lace offers only the cluster's ceilings, and refuses a choice its rules for a
-team's role refuse, naming the rule. Each namespace a binding names must
-already exist in the cluster.
+Lace offers only the cluster's ceilings and checks the choice before the
+module runs; a refusal names the rule the choice breaks. Each namespace a
+binding names must already exist in the cluster.
 
 The variable whose description starts "Derived by Lace" is set by Lace from
 the team. Lace refuses a Stack that sets it:

@@ -33,10 +33,6 @@ What holds each token in:
   so no team's token reaches past the stored token's scopes. Every call a token
   makes also needs a role of the restricted Lace user's holding that call's
   permission, as each page of Akamai's API reference names it.
-- **No account scope.** A token holding `account:read_write` makes tokens of
-  its own
-  ([Create a personal access token](https://techdocs.akamai.com/linode-api/reference/post-personal-access-token)),
-  so Lace admits no `account:` scope into `scopes`.
 
 The module declares no provider block: the provider reads the token Lace mints
 for the job from `LINODE_TOKEN`
@@ -51,8 +47,8 @@ You set these two when you create the role or change its permissions:
 | `name` | string | The role's name, which Lace shows it by. It names nothing in Akamai Cloud. |
 | `scopes` | list(string) | The scopes the team's tokens stay within, each a product's `read_only` or `read_write`, as Akamai's [OAuth reference](https://techdocs.akamai.com/linode-api/reference/get-started#oauth-reference) lists them. |
 
-Lace offers only scopes within the stored token's, and refuses a list its
-rules for a team's role refuse, naming the rule.
+Lace offers only scopes within the stored token's and checks the list before
+the module runs; a refusal names the rule the list breaks.
 
 ## Outputs
 

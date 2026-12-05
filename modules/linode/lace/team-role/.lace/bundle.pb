@@ -1,11 +1,11 @@
 
-2.0bundle./team-role@0.0.1"›
-./team-role@0.0.1«
-./team-role0.0.1"ú
+2.0bundle./team-role@0.0.1"∏
+./team-role@0.0.1¢
+./team-role0.0.1"˜
 z
 namestring"hThe role's name, which Lace shows it by. It names nothing in Akamai Cloud: the role makes nothing there.
-œ
-scopeslist(string)"¥The scopes each token Lace mints for the team's jobs stays within, as Lace admits them for the account: each inside the scopes of the token the account's restricted Lace user made.p
+™
+scopeslist(string)"èThe scopes each token Lace mints for the team's jobs stays within, each inside the scopes of the token the account's restricted Lace user made.p
 identitydThe username of the account's restricted Lace user, as whom every token Lace mints for the team actsZ
 scopesPThe team's scopes, which every token Lace mints for the team's jobs stays within*&
 this
