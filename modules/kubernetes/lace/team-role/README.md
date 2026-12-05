@@ -7,8 +7,8 @@ Only Lace runs this module, as the team's role Stack, and only as the
 cluster's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Kubernetes cluster**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Kubernetes**. A
-Runner plans the Stack and, once any approval passes, applies it as the
-anchor. The team's connection then uses `apply_account` and `plan_account`. **Change permissions** on the
+Runner plans the Stack and applies it as the anchor. The team's connection then
+uses `apply_account` and `plan_account`. **Change permissions** on the
 connection page starts a new Run on the same Stack, and **Destroy the role**,
 after disconnecting, starts a destroy Run.
 

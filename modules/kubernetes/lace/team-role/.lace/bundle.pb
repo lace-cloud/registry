@@ -1,17 +1,17 @@
 
-2.0bundle./team-role@0.0.1"ö
-./team-role@0.0.1à
-./team-role0.0.1"Í
-”
+2.0bundle./team-role@0.0.1"î
+./team-role@0.0.1Ø
+./team-role0.0.1"Å
+–
 apply_bindingsAlist(object({
     ceiling   = string
     namespace = string
-  }))"¼The ceilings the apply account holds, the account the team's Runs apply as: each names one of the cluster's ceilings and the namespace it is held in, or null to hold it across the cluster.
-Ê
+  }))"¾The apply account's bindings, the account the team's Runs apply as: each names one of the cluster's ceilings and the namespace the account holds it in, or null to hold it across the cluster.
+À
 plan_bindingsAlist(object({
     ceiling   = string
     namespace = string
-  }))"tThe ceilings the plan account holds, the account a plan on a person's machine reads as, bound as apply_bindings are.
+  }))"jThe plan account's bindings, the account a plan on a person's machine reads as, each as in apply_bindings.
 ˜
 team_idstring"‚Derived by Lace. The Lace team that owns the role: its two ServiceAccounts are named team-<team_id>-apply and team-<team_id>-plan._
 apply_accountNThe name of the ServiceAccount in namespace lace that the team's Runs apply ask
