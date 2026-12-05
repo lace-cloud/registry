@@ -36,7 +36,7 @@ What holds each token in:
 - **No account scope.** A token holding `account:read_write` makes tokens of
   its own
   ([Create a personal access token](https://techdocs.akamai.com/linode-api/reference/post-personal-access-token)),
-  so `scopes` holds no `account:` scope, and the module refuses one.
+  so Lace admits no `account:` scope into `scopes`.
 
 The module declares no provider block: the provider reads the token Lace mints
 for the job from `LINODE_TOKEN`

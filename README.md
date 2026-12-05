@@ -101,7 +101,8 @@ The system is part of a module's identity. A scanner, handler or agent is
 and each such address has its own versions, as Terraform's
 [module registry protocol](https://developer.hashicorp.com/terraform/internals/module-registry-protocol)
 has it. So one module name carries a version line for each system it is
-written for: `lace/team-role` has one for `aws` and one for `gcp`.
+written for: `lace/team-role` has one for each of `aws`, `gcp`, `linode` and
+`kubernetes`.
 
 The publish endpoint validates each manifest against its axis when it is
 published; the [registry docs](https://lace.cloud/docs/registry) list what each
