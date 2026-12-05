@@ -24,15 +24,12 @@ profile (`linode_profile`) and returns its username as `identity`, beside
 so the role Stack reads it with whatever token its job carries.
 
 For each of the team's jobs, Lace mints a personal access token from the stored
-one, as the restricted Lace user, and every such token stays within `scopes`.
-What holds each token in:
-
-- **Akamai Cloud.** A token is minted with at most the scopes of the token that
-  mints it
-  ([Create a personal access token](https://techdocs.akamai.com/linode-api/reference/post-personal-access-token)),
-  so no team's token reaches past the stored token's scopes. Every call a token
-  makes also needs a role of the restricted Lace user's holding that call's
-  permission, as each page of Akamai's API reference names it.
+one, as the restricted Lace user, with the scopes in `scopes`. Akamai Cloud
+mints a token with at most the scopes of the token that mints it
+([Create a personal access token](https://techdocs.akamai.com/linode-api/reference/post-personal-access-token)),
+so no team's token reaches past the stored token's scopes, and every call a
+token makes also needs a role of the restricted Lace user's holding that
+call's permission, as each page of Akamai's API reference names it.
 
 The module declares no provider block: the provider reads the token Lace mints
 for the job from `LINODE_TOKEN`
