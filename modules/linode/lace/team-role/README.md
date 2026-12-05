@@ -7,9 +7,9 @@ Lace runs this module as the team's role Stack. An org admin connects the
 account with **Connect a cloud account › Akamai Cloud account**, pasting a
 personal access token that the account's restricted Lace user made in Cloud
 Manager; Lace stores it sealed for the organization. A team admin creates the
-role from **New connection › Akamai Cloud**. A Runner plans the Stack and applies
-it with a token Lace mints from the stored one for that job alone. The team's
-connection then uses `identity` and `scopes`.
+role from **New connection › Akamai Cloud**. A Runner plans the Stack and, once
+the Run's approvals pass, applies it with a token Lace mints from the stored one
+for that job alone. The team's connection then uses `identity` and `scopes`.
 **Change permissions** on the connection page starts a new Run on the same
 Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
 
@@ -23,8 +23,9 @@ profile (`linode_profile`) and returns its username as `identity`, beside
 ([Get a profile](https://techdocs.akamai.com/linode-api/reference/get-profile)),
 so the role Stack reads it with whatever token its job carries.
 
-For each of the team's jobs, Lace mints a personal access token from the stored
-one, as the restricted Lace user, and every such token stays within `scopes`.
+For each job on the team's connection, Lace mints a personal access token from
+the stored one, as the restricted Lace user, and every such token stays within
+`scopes`.
 Akamai Cloud mints a token with at most the scopes of the token that mints it
 ([Create a personal access token](https://techdocs.akamai.com/linode-api/reference/post-personal-access-token)),
 so no team's token reaches past the stored token's scopes. Every call a token

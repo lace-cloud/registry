@@ -1,10 +1,10 @@
 {
-  "treeHash": "fa1f218031c0b45260ee16dc9da91aff756660fe296d2fe7756831ab4a8de366",
+  "treeHash": "8d1b41b93db3f9319ccced91d67daca3ca49df0f9d6fe7c0f0aee826c666f5d5",
   "entries": [
     {
       "rel": "README.md",
-      "size": 4066,
-      "sha256": "d87ad29f9b6fc1c8a8cf58fd428441bac4eda5304a10d03fa838c4231c896f9e"
+      "size": 4098,
+      "sha256": "af2d5db90f30675403ea6feb226d1ad2fc1cb9619fed983cb1f32a19fec3a138"
     },
     {
       "rel": "main.tf",
@@ -43,8 +43,8 @@
     },
     {
       "rel": "variables.tf",
-      "size": 738,
-      "sha256": "52f1f6d7ba8cc99e256649ae13463d8f20731b74870e1a16e15b78be10f47982"
+      "size": 737,
+      "sha256": "43d020869d6d8ad9dd99ed290e2b46c091f53cfe529c57eee01f3adc111779dc"
     },
     {
       "rel": "versions.tf",
