@@ -1,0 +1,52 @@
+# Team Role (system cloudflare)
+
+A Lace team's role on a Cloudflare account an org admin connected to Lace: the
+policies the team's tokens carry.
+
+Lace runs this module as the team's role Stack. An org admin connects the
+account with **Connect a cloud account › Cloudflare account**, pasting a token
+that the account's Lace member made from the **Create additional tokens**
+template; Lace stores it sealed for the organization. A team admin creates the
+role from **New connection › Cloudflare**. A Runner plans the Stack and, once
+the Run's approvals pass, applies it with a token Lace mints from the stored one
+for that job alone. The team's connection then uses `identity` and `policies`.
+**Change permissions** on the connection page starts a new Run on the same
+Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
+
+## What it creates
+
+Nothing in Cloudflare. A Cloudflare user token acts as the member who made it,
+and a token cannot be created beyond the permissions that member holds on the
+account ([Troubleshooting API tokens](https://developers.cloudflare.com/fundamentals/api/troubleshooting/)),
+so the team's role is a set of policies, not an object in the account. The
+module reads the Lace member's own user (`cloudflare_user`) and returns its
+email as `identity`, beside `policies`. Reading it takes User Details Read on
+the member's user
+([cloudflare_user](https://github.com/cloudflare/terraform-provider-cloudflare/blob/v5.29.0/docs/data-sources/user.md)),
+which Lace adds to the role Stack's job token alone.
+
+For each job on the team's connection, Lace mints a user token from the stored
+one, as the Lace member, and every such token stays within `policies`.
+
+The module declares no provider block: the provider reads the token Lace mints
+for the job from `CLOUDFLARE_API_TOKEN`
+([terraform-provider-cloudflare v5.29.0](https://github.com/cloudflare/terraform-provider-cloudflare/blob/v5.29.0/docs/index.md)).
+
+## Inputs
+
+You set these two when you create the role or change its permissions:
+
+| Variable | Type | What it does |
+|---|---|---|
+| `name` | string | The role's name, which Lace shows it by. It names nothing in Cloudflare. |
+| `policies` | list(object) | The policies the team's tokens stay within: Cloudflare permission group ids and the resources each applies to (the account, a zone, or an R2 bucket for the bucket-item groups), as Cloudflare's [token policies](https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/) define them. |
+
+Lace offers only permission groups within the account's ceiling and checks the
+list before the module runs; a refusal names the rule the list breaks.
+
+## Outputs
+
+| Output | Value |
+|---|---|
+| `identity` | The email of the account's Lace member, as whom every token Lace mints for the team acts. |
+| `policies` | The team's policies, which every token Lace mints for the team's jobs stays within. |
