@@ -1,5 +1,5 @@
 output "identity" {
-  description = "The email of the account's Lace member, as whom every token Lace mints for the team acts"
+  description = "The Cloudflare user id of the account's Lace member, as whom every token Lace mints for the team acts"
   value       = module.this.identity
 }
 output "policies" {

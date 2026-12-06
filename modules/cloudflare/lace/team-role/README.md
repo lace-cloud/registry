@@ -20,7 +20,7 @@ and a token cannot be created beyond the permissions that member holds on the
 account ([Troubleshooting API tokens](https://developers.cloudflare.com/fundamentals/api/troubleshooting/)),
 so the team's role is a set of policies, not an object in the account. The
 module reads the Lace member's own user (`cloudflare_user`) and returns its
-email as `identity`, beside `policies`. Reading it takes User Details Read on
+user id as `identity`, beside `policies`. Reading it takes User Details Read on
 the member's user
 ([cloudflare_user](https://github.com/cloudflare/terraform-provider-cloudflare/blob/v5.29.0/docs/data-sources/user.md)),
 which Lace adds to the role Stack's job token alone.
@@ -39,7 +39,7 @@ You set these two when you create the role or change its permissions:
 | Variable | Type | What it does |
 |---|---|---|
 | `name` | string | The role's name, which Lace shows it by. It names nothing in Cloudflare. |
-| `policies` | list(object) | The policies the team's tokens stay within: Cloudflare permission group ids and the resources each applies to (the account, a zone, or an R2 bucket for the bucket-item groups), as Cloudflare's [token policies](https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/) define them. |
+| `policies` | list(object) | The policies the team's tokens stay within, as Lace resolves them from the account's ceiling: each permission group (`groups`: its `name`, the `id` Cloudflare mints a token with, and the `read` group it pairs with, or null) on one `resource`: the account (`kind = "account"`), a zone (`kind = "zone"`, `zoneId`) or an R2 bucket for the bucket-item groups (`kind = "bucket"`, `bucket`, `jurisdiction`), as Cloudflare's [token policies](https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/) name their resources. |
 
 Lace offers only permission groups within the account's ceiling and checks the
 list before the module runs; a refusal names the rule the list breaks.
@@ -48,5 +48,5 @@ list before the module runs; a refusal names the rule the list breaks.
 
 | Output | Value |
 |---|---|
-| `identity` | The email of the account's Lace member, as whom every token Lace mints for the team acts. |
+| `identity` | The Cloudflare user id of the account's Lace member, as whom every token Lace mints for the team acts. |
 | `policies` | The team's policies, which every token Lace mints for the team's jobs stays within. |

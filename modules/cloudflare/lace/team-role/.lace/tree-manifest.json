@@ -1,10 +1,10 @@
 {
-  "treeHash": "728c66846aa9160224e4b7a5cbb1a0018af21b492d609f7a58ca86b53f829954",
+  "treeHash": "439a5203da7e5eb9cf46096774f670761c19bee51fbab51a556aa0ce3532bcf7",
   "entries": [
     {
       "rel": "README.md",
-      "size": 2914,
-      "sha256": "bde3ce8f8f56846f4152b13ffa64616d05f5d6a7187529fe35e8440cb635b493"
+      "size": 3163,
+      "sha256": "8e3208f0d8983d43e699813e88807d91fcf99e9a6d348da162d15e542f6a6f9c"
     },
     {
       "rel": "main.tf",
@@ -13,13 +13,13 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 501,
-      "sha256": "38ada38f7f428a0cc1730ed3cbac241af9f1a1a1d3c1c742bbf6320eaa1cc16a"
+      "size": 514,
+      "sha256": "8b63e03616f2d57f3f4996dc2909650cce0915edd89e4a90e1170ab953caf95f"
     },
     {
       "rel": "outputs.tf",
-      "size": 326,
-      "sha256": "893438913d5a4c7f7fd48cc2fa03c8b912f8e61725fb19b24e674cd760e81e13"
+      "size": 339,
+      "sha256": "80901953f9c0acdf3e31448f4b9b0d6f27d25b1f475a7a08eaa2b1a34294365b"
     },
     {
       "rel": "this/main.tf",
@@ -28,13 +28,13 @@
     },
     {
       "rel": "this/outputs.tf",
-      "size": 109,
-      "sha256": "be34932ca20f803b4578e77d5787430e1e543fe6483739abbce4aeecf1ee3227"
+      "size": 106,
+      "sha256": "d6cfa22e4964d01a9506f2226e83e40c155e04c0edee36fb31990e88c4c3b35e"
     },
     {
       "rel": "this/variables.tf",
-      "size": 126,
-      "sha256": "6983545320029f8fd1525b9333e276acfb74e67ceca19d417c09cac9990ea7ca"
+      "size": 376,
+      "sha256": "4d3f03c159dc83b7689228cdc6d543a925e1d3f6bb43109441f39e77a3e18646"
     },
     {
       "rel": "this/versions.tf",
@@ -43,8 +43,8 @@
     },
     {
       "rel": "variables.tf",
-      "size": 566,
-      "sha256": "e6a1611e603c5eab694112746fb41e578f1f44b526a65e091aa30ff1c4ea74e0"
+      "size": 1042,
+      "sha256": "b0eafdb11762c3851395fca6041006b4baf4d1f28db93c0272d1298343354a68"
     },
     {
       "rel": "versions.tf",
