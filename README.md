@@ -31,7 +31,7 @@ module is a directory under its system's, `modules/<system>/`, holding
 | File | Runs on | What it does |
 |---|---|---|
 | `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against the Lace a merge would publish to (preview, https://preview.lace.cloud, for `develop`; production, https://lace.cloud, for `main`): the registry's publish validator (`lace registry validate`) on its manifest and README, a version the registry does not already hold at the manifest's identity, and for a module a `lace module validate` verdict of `already-lace-style`. |
-| `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud, with `LACE_TOKEN`; `develop` publishes to preview, https://preview.lace.cloud, with `LACE_TOKEN_PREVIEW`. |
+| `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud; `develop` publishes to preview, https://preview.lace.cloud; each as a trusted CI origin of the `lace` organization there. |
 | `curate.yml` | a dispatch | Sets or clears the Registry's verified badge on the `author` it names: from `main` in production, https://lace.cloud, in the `curate` environment, which deploys from `main` alone; from any other branch in preview, https://preview.lace.cloud, in the `curate-preview` environment. Anyone with write access may dispatch it, and it runs only once one of that environment's required reviewers approves it; each Lace deployment admits the change only from its own environment's OIDC token. |
 
 `check.yml` and `publish.yml` are the two files the publishing guide gives every
@@ -49,19 +49,21 @@ A pull request into `develop` is checked. A `develop` → `main` pull request is
 checked again. Merging into `develop` publishes to preview; merging `develop` into
 `main` publishes to production.
 
-## Tokens
+## Publishing identity
 
-Two repository secrets, each a service token minted with the `registry:publish`
-scope, naming `lace-cloud/registry` as the repository and one branch as the
-branch it publishes from:
+The publish job holds no Lace credential: it publishes with its own GitHub
+Actions ID token, which each Lace deployment takes from the origins the `lace`
+organization there registered (Settings → Trusted CI origins), with the public
+publish grant:
 
-| Secret | Minted in | Branch | Publishes to |
-|---|---|---|---|
-| `LACE_TOKEN` | the production `lace` organization | `main` | https://lace.cloud |
-| `LACE_TOKEN_PREVIEW` | the preview `lace` organization | `develop` | https://preview.lace.cloud |
+| Origin | Registered in | Publishes to |
+|---|---|---|
+| `publish.yml` on `refs/heads/main` | the production `lace` organization | https://lace.cloud |
+| `publish.yml` on `refs/heads/develop` | the preview `lace` organization | https://preview.lace.cloud |
 
-A token publishes only from a run of this repository on its branch, so whoever
-can push to `main` or `develop` can publish to that environment.
+A job of an origin not yet registered is refused and presents itself to the
+`lace` organization, whose admin registers it. Whoever can push to `main` or
+`develop` can publish to that environment.
 
 ## Manifest envelope
 
