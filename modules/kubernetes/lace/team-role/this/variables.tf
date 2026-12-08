@@ -4,6 +4,12 @@ variable "apply_bindings" {
     namespace = string
   }))
 }
+variable "apply_plan_bindings" {
+  type = list(object({
+    ceiling   = string
+    namespace = string
+  }))
+}
 variable "plan_bindings" {
   type = list(object({
     ceiling   = string
