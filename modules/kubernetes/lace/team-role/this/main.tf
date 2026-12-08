@@ -3,7 +3,13 @@
 # pkg/registry/core/serviceaccount/storage/token.go:86, :206-208).
 locals {
   namespace = "lace"
-  accounts = { apply = var.apply_bindings, plan = var.plan_bindings }
+  # Each account's bindings by its key, which ends its name, team-<team_id>-<key>: the apply
+  # and plan accounts, and each runtime identity's, keyed run-<name>, so no runtime
+  # identity's account is ever named as the apply or plan account.
+  accounts = merge(
+    { apply = var.apply_bindings, plan = var.plan_bindings },
+    { for name, identity in var.runtime_identities : "run-${name}" => identity.bindings },
+  )
   # A binding listed twice is one grant, made once.
   bindings = distinct(flatten([
     for account, bindings in local.accounts : [

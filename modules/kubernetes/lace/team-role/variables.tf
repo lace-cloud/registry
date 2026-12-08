@@ -12,6 +12,28 @@ variable "plan_bindings" {
     namespace = string
   }))
 }
+variable "runtime_identities" {
+  description = "The runtime identities the team's CI jobs act as, by name: each a ServiceAccount team-<team_id>-run-<name> holding each of its bindings, shaped as in apply_bindings, and the trusted CI origins registered for the team whose jobs may act as it, by id (ci_origins). Each name is a DNS label."
+  type = map(object({
+    bindings = list(object({
+      ceiling   = string
+      namespace = string
+    }))
+    ci_origins = list(string)
+  }))
+  default = {}
+  # The name ends the ServiceAccount's, so it is held to a DNS label as Kubernetes checks one:
+  # lowercase letters, digits and '-', starting and ending with a letter or digit, at most 63
+  # characters (kubernetes v1.36.4
+  # staging/src/k8s.io/apimachinery/pkg/util/validation/validation.go:155-163). The two ends
+  # are a character each, so the middle repeats at most 61.
+  validation {
+    condition = alltrue([
+      for name in keys(var.runtime_identities) : can(regex("^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$", name))
+    ])
+    error_message = "Each runtime identity's name is a DNS label: lowercase letters, digits and '-', starting and ending with a letter or digit, at most 63 characters."
+  }
+}
 variable "team_id" {
   description = "Derived by Lace. The Lace team that owns the role: its two ServiceAccounts are named team-<team_id>-apply and team-<team_id>-plan."
   type        = string

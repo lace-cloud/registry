@@ -8,7 +8,8 @@ cluster's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Kubernetes cluster**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Kubernetes**. A
 Runner plans the Stack and, once the Run's approvals pass, applies it as the
-anchor. The team's connection then uses `apply_account` and `plan_account`.
+anchor. The team's connection then uses `apply_account` and `plan_account`,
+and records `runtime_identities`, whose accounts the team's CI jobs act as.
 **Change permissions** on the connection page starts a new Run on the same
 Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
 
@@ -25,6 +26,11 @@ so the ServiceAccount and its Secrets sit together there.
   apply as, holding each of `apply_bindings`.
 - **The plan account**, `lace/team-<team_id>-plan`, which a plan on a person's
   machine reads as, holding each of `plan_bindings`.
+- **Each runtime identity's account**, `lace/team-<team_id>-run-<name>` for
+  each of `runtime_identities`, which a CI job of one of the trusted CI origins
+  the identity trusts acts as, holding each of the identity's `bindings`. Its
+  name holds `run-`, so no runtime identity's account is ever named as the
+  apply or plan account.
 
 Each binding gives its ServiceAccount one of the cluster's ceilings, the
 ClusterRole `lace:ceiling:<ceiling>` an org admin set when connecting the
@@ -76,15 +82,18 @@ authority from `KUBE_HOST`, `KUBE_TOKEN` and `KUBE_CLUSTER_CA_CERT_DATA`
 
 ## Inputs
 
-You set these two when you create the role or change its permissions:
+You set these when you create the role or change its permissions:
 
 | Variable | Type | What it does |
 |---|---|---|
 | `apply_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the apply account holds, each in a namespace, or across the cluster with `namespace` null. |
 | `plan_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the plan account holds, bound the same way. |
+| `runtime_identities` | map(object({ bindings = list(object({ ceiling = string, namespace = string })), ci_origins = list(string) })) | The runtime identities the team's CI jobs act as, by name, a DNS label: the ceilings each one's account holds, bound the same way, and the trusted CI origins whose jobs may act as it, by id. None unless set. |
 
 Lace offers only the cluster's ceilings and checks the choice before the
-module runs; a refusal names the rule the choice breaks.
+module runs; a refusal names the rule the choice breaks. A runtime identity is
+held to its team's ceilings in the namespaces they name, never across the
+whole cluster, and trusts only origins an org admin registered for the team.
 
 The variables whose descriptions start "Derived by Lace" are set by Lace.
 Lace refuses a Stack that sets any of them:
@@ -102,6 +111,7 @@ Lace refuses a Stack that sets any of them:
 | `apply_account` | The name of the apply account, in namespace `lace`. |
 | `plan_account` | The name of the plan account, in namespace `lace`. |
 | `team_namespaces` | Each namespace in which `apply_bindings` hold a ceiling, sorted. |
+| `runtime_identities` | Each runtime identity by name: its account's name in namespace `lace` (`account`) and the origins it trusts, by id (`ci_origins`). |
 
 Lace reads every output off the role Stack's state, and reads none Terraform
 marks sensitive, so each states `sensitive = false`.

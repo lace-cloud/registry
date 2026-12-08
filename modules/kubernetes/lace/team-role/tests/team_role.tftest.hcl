@@ -1,4 +1,5 @@
-# Plans and applies of the module's resources (`./this`) against a mocked provider: no
+# Plans and applies of the module's resources (`./this`), and a plan of the module's root for
+# its variables' checks, against a mocked provider: no
 # cluster and no credential. `terraform test` runs it from the module's root, each run's
 # `module` block naming the module it runs and each `state_key` the state it keeps, so a
 # run per role Stack keeps a state of its own; `override_data` gives the cluster's
@@ -166,6 +167,67 @@ run "binds_in_the_namespace_once_it_exists" {
     condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer", "y/apply:deployer"])
     error_message = "The plan after y exists does not add the RoleBinding in y."
   }
+}
+
+# A runtime identity release bound in namespace apps and trusting one origin: its account
+# team-<team_id>-run-release with its RoleBinding in apps, no claim, and the identity output
+# with its account and origins. Breaks when a runtime identity's account is named apart from
+# the name Lace reads back (`runtimeAccountName`), when it is given the apply account's
+# claims, and when its output drops the origins it trusts.
+run "makes_a_runtime_identity" {
+  command   = plan
+  state_key = "runtime_identity"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id        = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
+    apply_bindings = []
+    plan_bindings  = []
+    runtime_identities = {
+      release = {
+        bindings   = [{ ceiling = "deployer", namespace = "apps" }]
+        ci_origins = ["tco_release"]
+      }
+    }
+    machine_accounts   = []
+    ceiling_namespaces = ["apps"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["apps"] }
+  }
+  assert {
+    condition     = kubernetes_service_account_v1.this["run-release"].metadata[0].name == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release"
+    error_message = "The runtime identity's account is not named team-<team_id>-run-release."
+  }
+  assert {
+    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["apps/run-release:deployer"])
+    error_message = "The runtime identity's account holds no RoleBinding in apps, or another."
+  }
+  assert {
+    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    error_message = "The role claims a namespace for a runtime identity's binding."
+  }
+  assert {
+    condition     = output.runtime_identities == { release = { account = "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release", ci_origins = ["tco_release"] } }
+    error_message = "The role outputs the runtime identity otherwise than by its account and origins."
+  }
+}
+
+# A runtime identity named outside a DNS label. Breaks when the module makes an account
+# whose name Lace reads as no team's account, or none Kubernetes admits.
+run "refuses_a_runtime_identity_named_outside_a_dns_label" {
+  command = plan
+  variables {
+    team_id        = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
+    apply_bindings = []
+    plan_bindings  = []
+    runtime_identities = {
+      Release = { bindings = [], ci_origins = [] }
+    }
+  }
+  expect_failures = [var.runtime_identities]
 }
 
 # An apply binding of a ceiling the cluster holds across the cluster, in namespace payments,

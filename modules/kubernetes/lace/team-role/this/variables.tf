@@ -10,6 +10,15 @@ variable "plan_bindings" {
     namespace = string
   }))
 }
+variable "runtime_identities" {
+  type = map(object({
+    bindings = list(object({
+      ceiling   = string
+      namespace = string
+    }))
+    ci_origins = list(string)
+  }))
+}
 variable "team_id" {
   type = string
 }
