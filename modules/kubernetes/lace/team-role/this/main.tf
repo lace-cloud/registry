@@ -3,11 +3,7 @@
 # pkg/registry/core/serviceaccount/storage/token.go:86, :206-208).
 locals {
   namespace = "lace"
-  accounts = {
-    apply        = var.apply_bindings
-    "apply-plan" = var.apply_plan_bindings
-    plan         = var.plan_bindings
-  }
+  accounts = { apply = var.apply_bindings, plan = var.plan_bindings }
   # A binding listed twice is one grant, made once.
   bindings = distinct(flatten([
     for account, bindings in local.accounts : [
@@ -93,12 +89,10 @@ resource "kubernetes_cluster_role_binding_v1" "this" {
     namespace = local.namespace
   }
 }
-# The team's claim on each namespace it claims: the apply account and its plan identity
-# bound across the cluster to the namespace's name role, which the cluster's connection
-# makes for each namespace a ceiling names. A Runner's plan dry-runs as the plan identity,
-# and a dry run meets the cluster's rules as the apply does, so both hold each claim. A
-# ClusterRoleBinding names no namespace, so the claim is made whether or not the namespace
-# exists, and the team makes a namespace its claim lets it make.
+# The team's claim on each namespace it claims: the apply account bound across the cluster
+# to the namespace's name role, which the cluster's connection makes for each namespace a
+# ceiling names. A ClusterRoleBinding names no namespace, so the claim is made whether or
+# not the namespace exists, and the team makes a namespace its claim lets it make.
 resource "kubernetes_cluster_role_binding_v1" "namespace" {
   for_each = toset(local.claimed_namespaces)
   metadata {
@@ -114,15 +108,10 @@ resource "kubernetes_cluster_role_binding_v1" "namespace" {
     name      = kubernetes_service_account_v1.this["apply"].metadata[0].name
     namespace = local.namespace
   }
-  subject {
-    kind      = "ServiceAccount"
-    name      = kubernetes_service_account_v1.this["apply-plan"].metadata[0].name
-    namespace = local.namespace
-  }
 }
 # The team's claim on each machine account it may run the cluster's machines as: the apply
-# account and its plan identity bound across the cluster to the account's name role, which
-# the cluster's connection makes for each machine account it lists.
+# account bound across the cluster to the account's name role, which the cluster's
+# connection makes for each machine account it lists.
 resource "kubernetes_cluster_role_binding_v1" "machine_account" {
   for_each = toset(var.machine_accounts)
   metadata {
@@ -136,11 +125,6 @@ resource "kubernetes_cluster_role_binding_v1" "machine_account" {
   subject {
     kind      = "ServiceAccount"
     name      = kubernetes_service_account_v1.this["apply"].metadata[0].name
-    namespace = local.namespace
-  }
-  subject {
-    kind      = "ServiceAccount"
-    name      = kubernetes_service_account_v1.this["apply-plan"].metadata[0].name
     namespace = local.namespace
   }
 }

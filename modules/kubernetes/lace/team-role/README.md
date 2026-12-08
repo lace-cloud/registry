@@ -8,8 +8,7 @@ cluster's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Kubernetes cluster**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Kubernetes**. A
 Runner plans the Stack and, once the Run's approvals pass, applies it as the
-anchor. The team's connection then uses `apply_account`, its plan identity and
-`plan_account`.
+anchor. The team's connection then uses `apply_account` and `plan_account`.
 **Change permissions** on the connection page starts a new Run on the same
 Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
 
@@ -24,14 +23,6 @@ so the ServiceAccount and its Secrets sit together there.
 
 - **The apply account**, `lace/team-<team_id>-apply`, which the team's Runs
   apply as, holding each of `apply_bindings`.
-- **The apply account's plan identity**, `lace/team-<team_id>-apply-plan`,
-  which a Runner's plan of the team's Stacks runs as, holding each of
-  `apply_plan_bindings`: the plan twin of each ceiling the apply account
-  holds, where it holds it. A plan twin is the ClusterRole
-  `lace:ceiling:<ceiling>:dry-run` the anchor made beside the ceiling: the
-  ceiling's verbs narrowed to the reads, the writes a dry run sends
-  (`create`, `update` and `patch`) and `escalate` and `bind`. The cluster's
-  admission rule refuses this account every write that is not a dry run.
 - **The plan account**, `lace/team-<team_id>-plan`, which a plan on a person's
   machine reads as, holding each of `plan_bindings`.
 
@@ -52,9 +43,7 @@ since Kubernetes rejects a request in a namespace that does not exist
 ([NamespaceLifecycle](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#namespacelifecycle)).
 A namespace made after an apply holds its RoleBindings from the next apply.
 
-The apply account and its plan identity hold the team's claims, each a
-ClusterRoleBinding naming both, since a Runner's plan dry-runs as the plan
-identity and meets the cluster's rules as the apply does:
+The apply account also holds the team's claims, each a ClusterRoleBinding:
 
 - **On each of the team's namespaces that a ceiling names**, every namespace
   in which `apply_bindings` hold a ceiling and that is one of
@@ -102,7 +91,6 @@ Lace refuses a Stack that sets any of them:
 
 | Variable | What Lace sets |
 |---|---|
-| `apply_plan_bindings` | The plan twin of each ceiling of `apply_bindings`, in the same place, as `apply_bindings` is shaped. |
 | `team_id` | The team the role belongs to, which every ServiceAccount's name carries. |
 | `machine_accounts` | Each machine account the cluster's connection lists that one of the team's connections to the account hosting the cluster may act as; none for a destroy. |
 | `ceiling_namespaces` | Each namespace the cluster's ceilings name, the namespaces the team may claim; none for a destroy. |

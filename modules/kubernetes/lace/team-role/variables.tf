@@ -12,15 +12,8 @@ variable "plan_bindings" {
     namespace = string
   }))
 }
-variable "apply_plan_bindings" {
-  description = "Derived by Lace. Bindings for the apply account's plan identity, which a Runner's plan of the team's Stacks runs as: the plan twin of each ceiling the apply account holds, where it holds it, each shaped as in apply_bindings."
-  type = list(object({
-    ceiling   = string
-    namespace = string
-  }))
-}
 variable "team_id" {
-  description = "Derived by Lace. The Lace team that owns the role: its three ServiceAccounts are named team-<team_id>-apply, team-<team_id>-apply-plan and team-<team_id>-plan."
+  description = "Derived by Lace. The Lace team that owns the role: its two ServiceAccounts are named team-<team_id>-apply and team-<team_id>-plan."
   type        = string
 }
 variable "machine_accounts" {

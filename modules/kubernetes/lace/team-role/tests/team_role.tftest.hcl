@@ -18,12 +18,11 @@ run "first_team_claims_shared" {
     source = "./this"
   }
   variables {
-    team_id             = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
-    apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
-    apply_plan_bindings = []
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["shared"]
+    team_id            = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -45,12 +44,11 @@ run "second_team_claims_shared" {
     source = "./this"
   }
   variables {
-    team_id             = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
-    apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
-    apply_plan_bindings = []
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["shared"]
+    team_id            = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
+    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -68,12 +66,11 @@ run "first_team_leaves_shared" {
     source = "./this"
   }
   variables {
-    team_id             = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
-    apply_bindings      = []
-    apply_plan_bindings = []
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["shared"]
+    team_id            = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+    apply_bindings     = []
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -92,12 +89,11 @@ run "second_team_still_claims_shared" {
     source = "./this"
   }
   variables {
-    team_id             = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
-    apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
-    apply_plan_bindings = []
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["shared"]
+    team_id            = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
+    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -119,15 +115,14 @@ run "claims_before_the_namespace_exists" {
     source = "./this"
   }
   variables {
-    team_id             = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
-    apply_bindings      = [
-    apply_plan_bindings = []
+    team_id = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
+    apply_bindings = [
       { ceiling = "deployer", namespace = "x" },
       { ceiling = "deployer", namespace = "y" },
     ]
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["x", "y"]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["x", "y"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -154,15 +149,14 @@ run "binds_in_the_namespace_once_it_exists" {
     source = "./this"
   }
   variables {
-    team_id             = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
-    apply_bindings      = [
-    apply_plan_bindings = []
+    team_id = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
+    apply_bindings = [
       { ceiling = "deployer", namespace = "x" },
       { ceiling = "deployer", namespace = "y" },
     ]
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["x", "y"]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["x", "y"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -185,12 +179,11 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     source = "./this"
   }
   variables {
-    team_id             = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
-    apply_bindings      = [{ ceiling = "reader", namespace = "payments" }]
-    apply_plan_bindings = []
-    plan_bindings       = []
-    machine_accounts    = []
-    ceiling_namespaces  = ["shared"]
+    team_id            = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
+    apply_bindings     = [{ ceiling = "reader", namespace = "payments" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
   }
   override_data {
     target = data.kubernetes_all_namespaces.this
@@ -207,41 +200,5 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
   assert {
     condition     = output.team_namespaces == tolist(["payments"])
     error_message = "The role outputs other namespaces than those its apply bindings name."
-  }
-}
-
-# A team's claims on a namespace and on a machine account each bind its apply account and
-# its plan identity. Breaks when the plan identity holds no claim, so a Runner's dry run of
-# what the apply makes is refused by the cluster's rules the apply passes.
-run "claims_bind_the_apply_account_and_its_plan_identity" {
-  state_key = "plan_identity"
-  module {
-    source = "./this"
-  }
-  variables {
-    team_id             = "2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d"
-    apply_bindings      = [{ ceiling = "deployer", namespace = "payments" }]
-    apply_plan_bindings = [{ ceiling = "deployer:dry-run", namespace = "payments" }]
-    plan_bindings       = []
-    machine_accounts    = ["builder"]
-    ceiling_namespaces  = ["payments"]
-  }
-  override_data {
-    target = data.kubernetes_all_namespaces.this
-    values = { namespaces = ["payments"] }
-  }
-  assert {
-    condition = [for subject in kubernetes_cluster_role_binding_v1.namespace["payments"].subject : subject.name] == [
-      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply",
-      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply-plan",
-    ]
-    error_message = "The claim on payments does not bind the apply account and its plan identity."
-  }
-  assert {
-    condition = [for subject in kubernetes_cluster_role_binding_v1.machine_account["builder"].subject : subject.name] == [
-      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply",
-      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply-plan",
-    ]
-    error_message = "The claim on machine account builder does not bind the apply account and its plan identity."
   }
 }
