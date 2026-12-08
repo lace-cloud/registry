@@ -1,61 +1,58 @@
 # Team Role (system gcp)
 
-A Lace team's Google Cloud service accounts, in a project an org admin
-connected to Lace.
+A Lace team's role on a Google Cloud project an org admin connected to Lace:
+the project roles the team's Runs apply with and its plans read with.
 
 Only Lace runs this module, as the team's role Stack, and only as the
 project's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Google Cloud project**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Google Cloud**. A
 Runner plans the Stack and, once an admin of the team or an org admin approves,
-never the person who asked, applies it as the anchor. The anchor reaches every
-service account in the project, so the Stack's jobs run only on Lace's managed
+never the person who asked, applies it as the anchor. The anchor holds Project
+IAM Admin on the project, so the Stack's jobs run only on Lace's managed
 Runners or on a Runner an org admin registered for the whole organization,
-never on a team's own Runner. The team's connection then uses `executor_email`
-and `planner_email`. **Change permissions** on the connection page starts a new
-Run on the same Stack, and **Destroy the role**, after disconnecting, starts a
+never on a team's own Runner. The team's connection then uses `identity` and
+`read_account`. **Change permissions** on the connection page starts a new Run
+on the same Stack, and **Destroy the role**, after disconnecting, starts a
 destroy Run.
 
 ## What it creates
 
-- **The executor**, the service account `<name>@<project_id>.iam.gserviceaccount.com`,
-  which the team's Runs apply as:
-  - **its trust:** `roles/iam.workloadIdentityUser` on the account, granted to
-    `executor_member` alone, the team's executor identity in the
-    organization's workload identity pool. Only this team's Lace tokens for its
-    executor act as it;
-  - **its roles:** each of `roles` and `observer_roles`, granted on the
-    project.
-- **The planner**, `<name>-plan@<project_id>.iam.gserviceaccount.com`, which a
-  plan on a person's machine reads as:
-  - **its trust:** `roles/iam.workloadIdentityUser` on the account, granted to
-    `planner_member` alone, the team's planner identity in the same pool;
-  - **its roles:** each of `planner_roles`, granted on the project. They read
-    and never write.
+No service account. The role is a set of project role grants
+(`google_project_iam_member`), each adding one member to one role and leaving
+every other member of that role as it is:
 
-Both accounts' display name is `Lace team role <account id>`, and their
-description `lace-team=<team_id>`.
+- **Where the role names no accounts** (`accounts` unset), to the role's two
+  principal sets in the organization's workload identity pool, which only this
+  role's Lace tokens federate as:
+  - each of `roles` and `observer_roles`, to `executor_member`, which the
+    team's Runs apply as;
+  - each of `planner_roles`, to `planner_member`, which a plan reads as. They
+    read and never write.
+- **Where the role names accounts**, to the two service accounts an org admin
+  made in the project for this role alone, for the products Google serves only
+  to a service account:
+  - each of `roles` and `observer_roles`, to `accounts.write`;
+  - each of `planner_roles`, to `accounts.read`.
 
-Workload Identity User is the one role the anchor may grant on a service
-account, and Google holds it to that. It carries no permission to grant. Every
-project role the anchor grants is one of the ceiling's roles or Lace's read
-roles, and Google holds that too.
+Each role's members are its own, so destroying one role removes its grants
+alone and leaves another role's, even on the same project roles.
 
-Neither account is ever adopted. If the project already holds a service
-account with either ID, Lace refuses the name before it plans, and an apply
-that meets one fails.
+Every project role the anchor grants is one of the ceiling's roles or Lace's
+read roles, and Google holds that.
 
 The module declares no provider block: the Runner's credential for the anchor
 names the project that every request bills.
 
 ## Inputs
 
-You set these two when you create the role or change its permissions:
+You set these when you create the role or change its permissions:
 
 | Variable | Type | What it does |
 |---|---|---|
-| `name` | string | The executor's service account ID in the project. The planner is `<name>-plan`. 6 to 25 lowercase letters, digits or hyphens, starting with a letter and ending with a letter or digit: Google allows 30 characters for an ID, and `-plan` takes five. |
-| `roles` | list(string) | The project roles the executor holds. |
+| `name` | string | The role's name, which Lace shows it by. It names nothing in Google Cloud. |
+| `roles` | list(string) | The project roles the team's Runs apply with. |
+| `accounts` | object({ read = string, write = string }) | Optional: two service accounts an org admin made in the project for this role alone. Unset, the team's principal sets hold the roles. |
 
 Lace offers only the roles in the project's ceiling, and refuses any other.
 
@@ -67,7 +64,7 @@ that sets one:
 |---|---|
 | `org_id`, `team_id` | The organization and the team the role belongs to. |
 | `project_id` | The Google Cloud project the org admin connected. |
-| `executor_member`, `planner_member` | The principal sets of the team's executor and planner identities in the organization's workload identity pool, each the one member its service account trusts. |
+| `executor_member`, `planner_member` | The principal sets of the role's executor and planner identities in the organization's workload identity pool. |
 | `planner_roles` | The read roles a plan's refresh needs, with a content read (object contents, secret values, decryption) only where one of `roles` carries it. |
 | `observer_roles` | The project roles Lace's own reads of the project need. |
 
@@ -75,5 +72,7 @@ that sets one:
 
 | Output | Value |
 |---|---|
-| `executor_email` | The email of the executor service account. |
-| `planner_email` | The email of the planner service account. |
+| `identity` | Who the team's Runs apply as: `accounts.write` where the role names accounts, else `executor_member`. |
+| `read_account` | `accounts.read` where the role names accounts, else null. |
+
+Neither output is sensitive, so Lace reads both from the role Stack's state.

@@ -1,8 +1,10 @@
-output "executor_email" {
-  description = "The email of the executor service account, which the team's Runs apply as"
-  value       = module.this.executor_email
+output "identity" {
+  description = "Who the team's Runs apply as: the write account's email where the role names accounts, else the principal set of the team's executor identity"
+  value       = module.this.identity
+  sensitive   = false
 }
-output "planner_email" {
-  description = "The email of the planner service account, which a plan on a person's machine reads as"
-  value       = module.this.planner_email
+output "read_account" {
+  description = "The read account's email, which a plan on a person's machine reads as, where the role names accounts; null otherwise"
+  value       = module.this.read_account
+  sensitive   = false
 }

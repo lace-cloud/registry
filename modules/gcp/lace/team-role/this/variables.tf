@@ -1,7 +1,11 @@
-variable "executor_member" {
-  type = string
+variable "accounts" {
+  type = object({
+    read  = string
+    write = string
+  })
+  default = null
 }
-variable "name" {
+variable "executor_member" {
   type = string
 }
 variable "observer_roles" {
@@ -18,7 +22,4 @@ variable "project_id" {
 }
 variable "roles" {
   type = list(string)
-}
-variable "team_id" {
-  type = string
 }

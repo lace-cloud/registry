@@ -1,6 +1,8 @@
-output "executor_email" {
-  value = google_service_account.executor.email
+output "identity" {
+  value     = var.accounts == null ? var.executor_member : var.accounts.write
+  sensitive = false
 }
-output "planner_email" {
-  value = google_service_account.planner.email
+output "read_account" {
+  value     = var.accounts == null ? null : var.accounts.read
+  sensitive = false
 }
