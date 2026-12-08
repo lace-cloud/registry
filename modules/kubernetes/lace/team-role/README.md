@@ -36,11 +36,35 @@ Every binding is named `<ServiceAccount>:<ceiling>`, and a binding listed
 twice is made once, so a ServiceAccount holds each ceiling once in each
 namespace and once across the cluster.
 
-The anchor holds `bind` on the ceilings alone, and Kubernetes makes a binding
-only for a caller that holds `bind` on the role it names or every permission
-the role grants
+A RoleBinding is made only in a namespace the cluster holds: the module lists
+the cluster's namespaces
+([`kubernetes_all_namespaces`](https://github.com/hashicorp/terraform-provider-kubernetes/blob/v3.6.0/docs/data-sources/all_namespaces.md)),
+since Kubernetes rejects a request in a namespace that does not exist
+([NamespaceLifecycle](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#namespacelifecycle)).
+A namespace made after an apply holds its RoleBindings from the next apply.
+
+The apply account also holds the team's claims, each a ClusterRoleBinding:
+
+- **On each of the team's namespaces that a ceiling names**, every namespace
+  in which `apply_bindings` hold a ceiling and that is one of
+  `ceiling_namespaces`: `<apply account>:namespace:<namespace>`, binding the
+  ClusterRole `lace:namespace:<namespace>`. The claim is what lets the team
+  make the namespace, so it is made whether or not the namespace exists. Two
+  teams may claim one namespace, each with its own binding. A ceiling held
+  across the cluster may be bound in a namespace no ceiling names: it gets its
+  RoleBinding there and no claim, since the cluster's connection makes no
+  role for that namespace.
+- **On each of `machine_accounts`**: `<apply account>:machine-account:<account>`,
+  binding the ClusterRole `lace:machine-account:<account>`.
+
+The cluster's connection makes the ClusterRole of every namespace a ceiling
+names and of every machine account it lists. The anchor holds `bind` on the
+ceilings and those roles alone, and Kubernetes makes a binding only for a
+caller that holds `bind` on the role it names or every permission the role
+grants
 ([Restrictions on role binding creation or update](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#restrictions-on-role-binding-creation-or-update)).
-So no ServiceAccount this module makes holds more than the ceilings.
+So no ServiceAccount this module makes holds more than the ceilings and the
+claims the cluster's connection allows.
 
 None of the ServiceAccounts is ever adopted. An apply that meets one already in
 `lace` fails.
@@ -60,15 +84,16 @@ You set these two when you create the role or change its permissions:
 | `plan_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the plan account holds, bound the same way. |
 
 Lace offers only the cluster's ceilings and checks the choice before the
-module runs; a refusal names the rule the choice breaks. Each namespace a
-binding names must already exist in the cluster.
+module runs; a refusal names the rule the choice breaks.
 
-The variable whose description starts "Derived by Lace" is set by Lace from
-the team. Lace refuses a Stack that sets it:
+The variables whose descriptions start "Derived by Lace" are set by Lace.
+Lace refuses a Stack that sets any of them:
 
 | Variable | What Lace sets |
 |---|---|
 | `team_id` | The team the role belongs to, which every ServiceAccount's name carries. |
+| `machine_accounts` | Each machine account the cluster's connection lists that one of the team's connections to the account hosting the cluster may act as; none for a destroy. |
+| `ceiling_namespaces` | Each namespace the cluster's ceilings name, the namespaces the team may claim; none for a destroy. |
 
 ## Outputs
 
@@ -76,3 +101,15 @@ the team. Lace refuses a Stack that sets it:
 |---|---|
 | `apply_account` | The name of the apply account, in namespace `lace`. |
 | `plan_account` | The name of the plan account, in namespace `lace`. |
+| `team_namespaces` | Each namespace in which `apply_bindings` hold a ceiling, sorted. |
+
+Lace reads every output off the role Stack's state, and reads none Terraform
+marks sensitive, so each states `sensitive = false`.
+
+## Version
+
+This module is at 2.0.0, a major version
+([Semantic Versioning 2.0.0](https://semver.org/): "MAJOR version when you
+make incompatible API changes"): Lace requires its output `team_namespaces`
+and derives its variables `machine_accounts` and `ceiling_namespaces`, which
+no 1.x release has.

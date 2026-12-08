@@ -13,3 +13,9 @@ variable "plan_bindings" {
 variable "team_id" {
   type = string
 }
+variable "machine_accounts" {
+  type = list(string)
+}
+variable "ceiling_namespaces" {
+  type = list(string)
+}

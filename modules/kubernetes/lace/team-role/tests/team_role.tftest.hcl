@@ -1,0 +1,204 @@
+# Plans and applies of the module's resources (`./this`) against a mocked provider: no
+# cluster and no credential. `terraform test` runs it from the module's root, each run's
+# `module` block naming the module it runs and each `state_key` the state it keeps, so a
+# run per role Stack keeps a state of its own; `override_data` gives the cluster's
+# namespaces (https://developer.hashicorp.com/terraform/language/tests and
+# https://developer.hashicorp.com/terraform/language/tests/mocking, fetched
+# 2026-12-08T18:06Z; mocking needs Terraform 1.7.0 or later).
+
+mock_provider "kubernetes" {}
+
+# Two teams' role Stacks whose apply accounts both hold a ceiling in namespace shared: each
+# claims it with a binding named for its own apply account, in its own state, and one
+# leaving the namespace removes its own claim alone. Breaks when a claim's name drops the
+# team, so two teams' claims on one namespace would name one binding and touch each other.
+run "first_team_claims_shared" {
+  state_key = "first_team"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id            = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["shared"] }
+  }
+  assert {
+    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b-apply:namespace:shared"
+    error_message = "The first team's claim on shared is not named for its apply account."
+  }
+  assert {
+    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].role_ref[0].name == "lace:namespace:shared"
+    error_message = "The first team's claim on shared binds another role than shared's name role."
+  }
+}
+
+run "second_team_claims_shared" {
+  state_key = "second_team"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id            = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
+    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["shared"] }
+  }
+  assert {
+    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
+    error_message = "The second team's claim on shared is not named for its apply account."
+  }
+}
+
+run "first_team_leaves_shared" {
+  state_key = "first_team"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id            = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+    apply_bindings     = []
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["shared"] }
+  }
+  assert {
+    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    error_message = "The first team still claims shared after its role left it."
+  }
+}
+
+run "second_team_still_claims_shared" {
+  command   = plan
+  state_key = "second_team"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id            = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
+    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["shared"] }
+  }
+  assert {
+    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
+    error_message = "The second team lost its claim on shared when the first team left it."
+  }
+}
+
+# Apply bindings in namespaces x and y while the cluster holds x alone: both claims, and the
+# RoleBinding in x alone; once y exists, the next plan adds the RoleBinding in y. Breaks
+# when a role's apply fails on the team's own namespace not yet made, and when a claim waits
+# on the namespace it lets the team make.
+run "claims_before_the_namespace_exists" {
+  state_key = "two_namespaces"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
+    apply_bindings = [
+      { ceiling = "deployer", namespace = "x" },
+      { ceiling = "deployer", namespace = "y" },
+    ]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["x", "y"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["x"] }
+  }
+  assert {
+    condition     = toset(keys(kubernetes_cluster_role_binding_v1.namespace)) == toset(["x", "y"])
+    error_message = "The role does not claim both of its namespaces."
+  }
+  assert {
+    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer"])
+    error_message = "The role makes a RoleBinding in a namespace the cluster does not hold, or none in x."
+  }
+  assert {
+    condition     = output.team_namespaces == tolist(["x", "y"])
+    error_message = "The role outputs other namespaces than those its apply bindings name."
+  }
+}
+
+run "binds_in_the_namespace_once_it_exists" {
+  command   = plan
+  state_key = "two_namespaces"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id = "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
+    apply_bindings = [
+      { ceiling = "deployer", namespace = "x" },
+      { ceiling = "deployer", namespace = "y" },
+    ]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["x", "y"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["x", "y"] }
+  }
+  assert {
+    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer", "y/apply:deployer"])
+    error_message = "The plan after y exists does not add the RoleBinding in y."
+  }
+}
+
+# An apply binding of a ceiling the cluster holds across the cluster, in namespace payments,
+# which no ceiling names: its RoleBinding in payments, and no claim. Breaks when a role
+# claims a namespace whose role the cluster's connection never makes, so its apply is
+# refused the binding and the role cannot be applied.
+run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
+  command   = plan
+  state_key = "across_the_cluster"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id            = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
+    apply_bindings     = [{ ceiling = "reader", namespace = "payments" }]
+    plan_bindings      = []
+    machine_accounts   = []
+    ceiling_namespaces = ["shared"]
+  }
+  override_data {
+    target = data.kubernetes_all_namespaces.this
+    values = { namespaces = ["payments", "shared"] }
+  }
+  assert {
+    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["payments/apply:reader"])
+    error_message = "The role makes no RoleBinding in payments for the ceiling it binds there."
+  }
+  assert {
+    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    error_message = "The role claims payments, a namespace no ceiling names."
+  }
+  assert {
+    condition     = output.team_namespaces == tolist(["payments"])
+    error_message = "The role outputs other namespaces than those its apply bindings name."
+  }
+}
