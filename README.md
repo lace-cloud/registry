@@ -3,9 +3,9 @@
 Lace's own registry repository. The `lace` organization publishes the default
 modules, scanners, handlers and agents that every Lace organization can install
 from here. It publishes through the same two GitHub Actions any organization's
-registry repository uses: [`lace-cloud/registry-check`](https://github.com/lace-cloud/registry-check)
-on pull requests and [`lace-cloud/registry-publish`](https://github.com/lace-cloud/registry-publish)
-on merges.
+registry repository uses, from [`lace-cloud/actions`](https://github.com/lace-cloud/actions):
+`lace-cloud/actions/registry-check` on pull requests and
+`lace-cloud/actions/registry-publish` on merges.
 
 To run a registry repository for your own organization, follow
 [Publishing to the registry from CI](https://lace.cloud/docs/registry-publishing).
