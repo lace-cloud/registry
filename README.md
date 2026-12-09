@@ -3,9 +3,9 @@
 Lace's own registry repository. The `lace` organization publishes the default
 modules, scanners, handlers and agents that every Lace organization can install
 from here. It publishes through the same two GitHub Actions any organization's
-registry repository uses: [`lace-cloud/registry-check`](https://github.com/lace-cloud/registry-check)
-on pull requests and [`lace-cloud/registry-publish`](https://github.com/lace-cloud/registry-publish)
-on merges.
+registry repository uses, from [`lace-cloud/actions`](https://github.com/lace-cloud/actions):
+`lace-cloud/actions/registry-check` on pull requests and
+`lace-cloud/actions/registry-publish` on merges.
 
 To run a registry repository for your own organization, follow
 [Publishing to the registry from CI](https://lace.cloud/docs/registry-publishing).
@@ -32,12 +32,10 @@ module is a directory under its system's, `modules/<system>/`, holding
 |---|---|---|
 | `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against the Lace a merge would publish to (preview, https://preview.lace.cloud, for `develop`; production, https://lace.cloud, for `main`): the registry's publish validator (`lace registry validate`) on its manifest and README, a version the registry does not already hold at the manifest's identity, and for a module a `lace module validate` verdict of `already-lace-style`. |
 | `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud; `develop` publishes to preview, https://preview.lace.cloud; each as a trusted CI origin of the `lace` organization there. |
-| `curate.yml` | a dispatch | Sets or clears the Registry's verified badge on the `author` it names: from `main` in production, https://lace.cloud, in the `curate` environment, which deploys from `main` alone; from any other branch in preview, https://preview.lace.cloud, in the `curate-preview` environment. Anyone with write access may dispatch it, and it runs only once one of that environment's required reviewers approves it; each Lace deployment admits the change only from its own environment's OIDC token. |
 
 `check.yml` and `publish.yml` are the two files the publishing guide gives every
 organization, `publish.yml` with the hand republish the `registry-publish` action
-documents; this repository runs exactly those two, and `curate.yml`, which only
-Lace's own registry has.
+documents; this repository runs exactly those two.
 
 ## Branches
 
