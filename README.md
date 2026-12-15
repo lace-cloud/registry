@@ -30,8 +30,8 @@ module is a directory under its system's, `modules/<system>/`, holding
 
 | File | Runs on | What it does |
 |---|---|---|
-| `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against the Lace a merge would publish to (preview, https://preview.lace.cloud, for `develop`; production, https://lace.cloud, for `main`): the registry's publish validator (`lace registry validate`) on its manifest and README, a version the registry does not already hold at the manifest's identity, and for a module a `lace module validate` verdict of `already-lace-style`. |
-| `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud; `develop` publishes to preview, https://preview.lace.cloud; each as a trusted CI origin of the `lace` organization there. |
+| `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against the Lace a merge would publish to (QA, https://qa.lace.cloud, for `develop`; production, https://lace.cloud, for `main`): the registry's publish validator (`lace registry validate`) on its manifest and README, a version the registry does not already hold at the manifest's identity, and for a module a `lace module validate` verdict of `already-lace-style`. |
+| `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud; `develop` publishes to QA, https://qa.lace.cloud; each as a trusted CI origin of the `lace` organization there. |
 
 `check.yml` and `publish.yml` are the two files the publishing guide gives every
 organization, `publish.yml` with the hand republish the `registry-publish` action
@@ -44,7 +44,7 @@ feature/* → develop → main
 ```
 
 A pull request into `develop` is checked. A `develop` → `main` pull request is
-checked again. Merging into `develop` publishes to preview; merging `develop` into
+checked again. Merging into `develop` publishes to QA; merging `develop` into
 `main` publishes to production.
 
 ## Publishing identity
@@ -57,7 +57,7 @@ publish grant:
 | Origin | Registered in | Publishes to |
 |---|---|---|
 | `publish.yml` on `refs/heads/main` | the production `lace` organization | https://lace.cloud |
-| `publish.yml` on `refs/heads/develop` | the preview `lace` organization | https://preview.lace.cloud |
+| `publish.yml` on `refs/heads/develop` | the QA `lace` organization | https://qa.lace.cloud |
 
 A job of an origin not yet registered is refused and presents itself to the
 `lace` organization, whose admin registers it. Whoever can push to `main` or
