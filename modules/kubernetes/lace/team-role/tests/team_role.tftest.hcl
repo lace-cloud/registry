@@ -38,11 +38,11 @@ run "first_team_claims_shared" {
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b-apply:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].metadata[0].name == "team-0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b-apply:namespace:shared"
     error_message = "The first team's claim on shared is not named for its apply account."
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].role_ref[0].name == "lace:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].role_ref[0].name == "lace:namespace:shared"
     error_message = "The first team's claim on shared binds another role than shared's name role."
   }
 }
@@ -64,7 +64,7 @@ run "second_team_claims_shared" {
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
     error_message = "The second team's claim on shared is not named for its apply account."
   }
 }
@@ -86,7 +86,7 @@ run "first_team_leaves_shared" {
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
     error_message = "The first team still claims shared after its role left it."
   }
 }
@@ -109,7 +109,7 @@ run "second_team_still_claims_shared" {
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
     error_message = "The second team lost its claim on shared when the first team left it."
   }
 }
@@ -138,11 +138,11 @@ run "claims_before_the_namespace_exists" {
     values = { namespaces = ["x"] }
   }
   assert {
-    condition     = toset(keys(kubernetes_cluster_role_binding_v1.namespace)) == toset(["x", "y"])
+    condition     = toset(keys(module.kubernetes_cluster_role_binding_v1_namespace.namespace)) == toset(["x", "y"])
     error_message = "The role does not claim both of its namespaces."
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["x/apply:deployer"])
     error_message = "The role makes a RoleBinding in a namespace the cluster does not hold, or none in x."
   }
   assert {
@@ -172,7 +172,7 @@ run "binds_in_the_namespace_once_it_exists" {
     values = { namespaces = ["x", "y"] }
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer", "y/apply:deployer"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["x/apply:deployer", "y/apply:deployer"])
     error_message = "The plan after y exists does not add the RoleBinding in y."
   }
 }
@@ -210,11 +210,11 @@ run "makes_a_runtime_identity" {
     error_message = "The runtime identity's account is not named team-<team_id>-run-release."
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["apps/run-release:deployer"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["apps/run-release:deployer"])
     error_message = "The runtime identity's account holds no RoleBinding in apps, or another."
   }
   assert {
-    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
     error_message = "The role claims a namespace for a runtime identity's binding."
   }
   assert {
@@ -260,11 +260,11 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     values = { namespaces = ["payments", "shared"] }
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["payments/apply:reader"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["payments/apply:reader"])
     error_message = "The role makes no RoleBinding in payments for the ceiling it binds there."
   }
   assert {
-    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
     error_message = "The role claims payments, a namespace no ceiling names."
   }
   assert {
