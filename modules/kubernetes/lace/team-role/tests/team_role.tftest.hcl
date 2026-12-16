@@ -225,8 +225,8 @@ run "makes_a_runtime_identity" {
   }
   assert {
     # `==` holds only between values of one type (https://developer.hashicorp.com/terraform/language/expressions/operators),
-    # and the output is a map of objects holding a list, so each part is compared as its own type.
-    condition     = keys(output.runtime_identities) == tolist(["release"]) && output.runtime_identities["release"].account == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release" && output.runtime_identities["release"].ci_origins == tolist(["tco_release"])
+    # and the output's type is the module's, not a literal's, so the two are compared as the JSON each encodes to.
+    condition     = jsonencode(output.runtime_identities) == jsonencode({ release = { account = "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release", ci_origins = ["tco_release"] } })
     error_message = "The role outputs the runtime identity otherwise than by its account and origins."
   }
 }
