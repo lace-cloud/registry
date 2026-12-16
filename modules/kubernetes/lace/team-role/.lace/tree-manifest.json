@@ -1,10 +1,10 @@
 {
-  "treeHash": "928032e2a5684a813c92efaa6a2e44c428bbe2d79615410b856b62472a4b3560",
+  "treeHash": "6e07b9f54be021326f9558de42f738a3ab93acb469c0f461ecd93f18ccf252ac",
   "entries": [
     {
       "rel": "README.md",
-      "size": 7481,
-      "sha256": "3f670ede17b3393e1a66c107023cd903077d048e9000211c6234a5bf7aa9c54a"
+      "size": 7488,
+      "sha256": "63bb61f9f6fafd79fcd94efbf6aa056c5de43ae5fa8a3486ea6b0fdb19aa0525"
     },
     {
       "rel": "main.tf",
@@ -14,17 +14,17 @@
     {
       "rel": "manifest.yaml",
       "size": 581,
-      "sha256": "beae93cf75dc63bc40d71976b20435be0e9cecc40a73cd020e8f99e36cf75161"
+      "sha256": "68c0d075e527e51009bdbefb443dde6c643b1e0b19f5c243b6d13cef8890987f"
     },
     {
       "rel": "outputs.tf",
-      "size": 759,
-      "sha256": "e147ff3ec01bd80c555f78cc8b39004d30cc461546c0256c405dd25cf99a5293"
+      "size": 1119,
+      "sha256": "de5947cef42141182b5c6d35403ef86dc2173aaea5e779ea9ca56ec98a946693"
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_machine_account/main.tf",
-      "size": 477,
-      "sha256": "b1859455208b02881875d134271382781a2c5d57af3044a12327b5fd51635a16"
+      "size": 705,
+      "sha256": "b99da24fedecdf1a617ac0a5b3d3f54dcdced4bd869b30917de2a2298bfdbe5f"
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_machine_account/variables.tf",
@@ -38,8 +38,13 @@
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_namespace/main.tf",
-      "size": 461,
-      "sha256": "a4edb038acbaa79f7e0a109f1b55648874c36a13b519a9212932e963a69bf330"
+      "size": 815,
+      "sha256": "fb98ca97e6fcc3a6bcaf5bdaa232b89edf3a52940a344daa95c26e0fdae490a2"
+    },
+    {
+      "rel": "this/kubernetes_cluster_role_binding_v1_namespace/outputs.tf",
+      "size": 202,
+      "sha256": "3880cbc44277454b568b0b6ebba260be182f5bbcf47dbef8d5da7e1965a5850c"
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_namespace/variables.tf",
@@ -68,8 +73,13 @@
     },
     {
       "rel": "this/kubernetes_role_binding_v1_this/main.tf",
-      "size": 714,
-      "sha256": "80c696fe7c1b13473bc87722a776ba8b2ef9bcf9ae710d2e0166cb43f02c8f98"
+      "size": 1776,
+      "sha256": "bd1d71d23719d7827dcd89ebeea292e6a335a6b07fc8b688d7512557e9df1920"
+    },
+    {
+      "rel": "this/kubernetes_role_binding_v1_this/outputs.tf",
+      "size": 198,
+      "sha256": "7c83868fe4c1860bc4efd2a3024c77aa9e5a4f7e5f00eeb241d0279132da4aa6"
     },
     {
       "rel": "this/kubernetes_role_binding_v1_this/variables.tf",
@@ -103,8 +113,8 @@
     },
     {
       "rel": "this/locals.tf",
-      "size": 823,
-      "sha256": "d726cc93607c8e025bd59db6f724dd08385f56336dd113a78e551814be950ffe"
+      "size": 1858,
+      "sha256": "6041805dbc010250adcf7bd46f86b87fd4e183a580ebdad5eb543554a54d304e"
     },
     {
       "rel": "this/main.tf",
@@ -128,8 +138,8 @@
     },
     {
       "rel": "variables.tf",
-      "size": 2176,
-      "sha256": "7453c103b668a6c98a7ed6fc523002d18503706e333ee0725be2d4e98bcc029c"
+      "size": 2528,
+      "sha256": "7e50db3772032ce80337d25d90bd4bb7d1fcbdbafeb9aa2d9e796e679f1d950c"
     },
     {
       "rel": "versions.tf",

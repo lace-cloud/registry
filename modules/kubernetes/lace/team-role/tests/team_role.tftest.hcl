@@ -32,6 +32,7 @@ run "first_team_claims_shared" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["shared"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -58,6 +59,7 @@ run "second_team_claims_shared" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["shared"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -80,6 +82,7 @@ run "first_team_leaves_shared" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["shared"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -103,6 +106,7 @@ run "second_team_still_claims_shared" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["shared"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -132,6 +136,7 @@ run "claims_before_the_namespace_exists" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["x", "y"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -166,6 +171,7 @@ run "binds_in_the_namespace_once_it_exists" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["x", "y"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -254,6 +260,7 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     plan_bindings      = []
     machine_accounts   = []
     ceiling_namespaces = ["shared"]
+    runtime_identities = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this

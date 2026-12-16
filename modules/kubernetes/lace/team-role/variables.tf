@@ -1,6 +1,6 @@
 variable "apply_bindings" {
   description = "Bindings for the apply account, which the team's Runs apply as: each names one of the cluster's ceilings and the namespace the account holds it in, or null to hold it across the cluster."
-  type        = list(object({
+  type = list(object({
     ceiling   = string
     namespace = string
   }))
@@ -17,21 +17,21 @@ variable "machine_accounts" {
 }
 variable "plan_bindings" {
   description = "Bindings for the plan account, which a plan on a person's machine reads as, each shaped as in apply_bindings."
-  type        = list(object({
+  type = list(object({
     ceiling   = string
     namespace = string
   }))
 }
 variable "runtime_identities" {
   description = "The runtime identities the team's CI jobs act as, by name: each a ServiceAccount team-<team_id>-run-<name> holding each of its bindings, shaped as in apply_bindings, and the trusted CI origins registered for the team whose jobs may act as it, by id (ci_origins). Each name is a DNS label."
-  type        = map(object({
+  type = map(object({
     bindings = list(object({
       ceiling   = string
       namespace = string
     }))
     ci_origins = list(string)
   }))
-  default     = {}
+  default = {}
   # The name ends the ServiceAccount's, so it is held to a DNS label as Kubernetes checks one:
   # lowercase letters, digits and '-', starting and ending with a letter or digit, at most 63
   # characters (kubernetes v1.36.4

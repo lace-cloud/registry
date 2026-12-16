@@ -27,8 +27,8 @@ locals {
   # Every ServiceAccount lives in namespace lace: TokenRequest binds a token only to a
   # Secret in the ServiceAccount's own namespace (kubernetes v1.36.4
   # pkg/registry/core/serviceaccount/storage/token.go:86, :206-208).
-  namespace          = "lace"
-  namespaced         = [for binding in local.bindings : binding if binding.namespace != null]
+  namespace  = "lace"
+  namespaced = [for binding in local.bindings : binding if binding.namespace != null]
   # The namespaces in which the apply account holds a ceiling, each once, sorted.
   team_namespaces = sort(distinct([
     for binding in var.apply_bindings : binding.namespace if binding.namespace != null
