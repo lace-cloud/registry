@@ -1,86 +1,43 @@
-data "aws_partition" "current" {}
-data "aws_caller_identity" "current" {}
-locals {
-  path = "/lace/team/${var.team_id}/"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect    = "Allow"
-        Principal = { Federated = var.oidc_provider_arn }
-        Action    = "sts:AssumeRoleWithWebIdentity"
-        Condition = {
-          StringEquals = { "${var.issuer_host}:aud" = var.oidc_audiences }
-          StringLike   = { "${var.issuer_host}:sub" = "org:${var.org_id}:team:${var.team_id}:*" }
-        }
-      },
-    ]
-  })
-  fis_resources = [
-    "arn:${data.aws_partition.current.partition}:fis:*:${data.aws_caller_identity.current.account_id}:experiment-template/*",
-    "arn:${data.aws_partition.current.partition}:fis:*:${data.aws_caller_identity.current.account_id}:experiment/*",
-  ]
+module "chaos" {
+  source             = "./chaos"
+  assume_role_policy = local.assume_role_policy
+  boundary_arn       = var.boundary_arn
+  chaos              = var.chaos
+  chaos_actions      = var.chaos_actions
+  chaos_fis_actions  = var.chaos_fis_actions
+  fis_resources      = local.fis_resources
+  name               = var.name
+  path               = local.path
 }
-resource "aws_iam_role" "this" {
-  assume_role_policy   = local.assume_role_policy
-  name                 = var.name
-  path                 = local.path
-  permissions_boundary = var.boundary_arn
+module "this" {
+  source             = "./this"
+  assume_role_policy = local.assume_role_policy
+  boundary_arn       = var.boundary_arn
+  name               = var.name
+  path               = local.path
+  policy_arns        = var.policy_arns
 }
-resource "aws_iam_role_policy_attachment" "this" {
-  for_each   = toset(var.policy_arns)
-  policy_arn = each.value
-  role       = aws_iam_role.this.name
+data "aws_caller_identity" "current" {
 }
-resource "aws_iam_role" "chaos" {
-  count                = var.chaos != "none" ? 1 : 0
-  assume_role_policy   = local.assume_role_policy
-  name                 = "${var.name}-chaos"
-  path                 = local.path
-  permissions_boundary = var.boundary_arn
+data "aws_partition" "current" {
 }
-resource "aws_iam_role_policy" "chaos" {
-  count = var.chaos != "none" ? 1 : 0
-  name  = "lace-chaos-actuation"
-  role  = aws_iam_role.chaos[0].name
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Sid      = "ChaosActuation"
-        Effect   = "Allow"
-        Action   = var.chaos_actions
-        Resource = "*"
-      },
-    ]
-  })
+moved {
+  from = aws_iam_role.chaos
+  to   = module.chaos.module.aws_iam_role_chaos.aws_iam_role.chaos
 }
-resource "aws_iam_role_policy" "chaos_fis" {
-  count = var.chaos == "fis" ? 1 : 0
-  name  = "lace-chaos-fis"
-  role  = aws_iam_role.chaos[0].name
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Sid      = "FisExperiments"
-        Effect   = "Allow"
-        Action   = var.chaos_fis_actions.experiment
-        Resource = local.fis_resources
-      },
-      {
-        Sid      = "FisList"
-        Effect   = "Allow"
-        Action   = var.chaos_fis_actions.unscoped
-        Resource = "*"
-      },
-      {
-        Sid       = "FisServiceLinkedRole"
-        Effect    = "Allow"
-        Action    = var.chaos_fis_actions.service_linked_role
-        Resource  = "*"
-        Condition = { StringEquals = { "iam:AWSServiceName" = "fis.amazonaws.com" } }
-      },
-    ]
-  })
+moved {
+  from = aws_iam_role_policy.chaos
+  to   = module.chaos.module.aws_iam_role_policy_chaos.aws_iam_role_policy.chaos
+}
+moved {
+  from = aws_iam_role_policy.chaos_fis
+  to   = module.chaos.module.aws_iam_role_policy_chaos_fis.aws_iam_role_policy.chaos_fis
+}
+moved {
+  from = aws_iam_role.this
+  to   = module.this.module.aws_iam_role_this.aws_iam_role.this
+}
+moved {
+  from = aws_iam_role_policy_attachment.this
+  to   = module.this.module.aws_iam_role_policy_attachment_this.aws_iam_role_policy_attachment.this
 }

@@ -17,7 +17,7 @@ variable "chaos_actions" {
 }
 variable "chaos_fis_actions" {
   description = "Derived by Lace. What the chaos role's lace-chaos-fis policy grants when chaos is fis: experiment, the AWS FIS calls on the account's experiment templates and experiments; unscoped, the calls AWS authorizes only on *; service_linked_role, the call AWS asks of the caller of an account's first experiment, to create AWSServiceRoleForFIS."
-  type = object({
+  type        = object({
     experiment          = list(string)
     unscoped            = list(string)
     service_linked_role = list(string)

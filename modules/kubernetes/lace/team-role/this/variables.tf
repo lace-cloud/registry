@@ -4,6 +4,12 @@ variable "apply_bindings" {
     namespace = string
   }))
 }
+variable "ceiling_namespaces" {
+  type = list(string)
+}
+variable "machine_accounts" {
+  type = list(string)
+}
 variable "plan_bindings" {
   type = list(object({
     ceiling   = string
@@ -21,10 +27,4 @@ variable "runtime_identities" {
 }
 variable "team_id" {
   type = string
-}
-variable "machine_accounts" {
-  type = list(string)
-}
-variable "ceiling_namespaces" {
-  type = list(string)
 }

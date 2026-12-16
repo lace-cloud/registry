@@ -118,7 +118,7 @@ marks sensitive, so each states `sensitive = false`.
 
 ## Version
 
-This module is at 2.0.0, a major version
+This module is at 2.0.1. Its major version is 2
 ([Semantic Versioning 2.0.0](https://semver.org/): "MAJOR version when you
 make incompatible API changes"): Lace requires its output `team_namespaces`
 and derives its variables `machine_accounts` and `ceiling_namespaces`, which

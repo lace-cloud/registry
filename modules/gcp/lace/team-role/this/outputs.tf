@@ -1,6 +1,6 @@
 output "executor_email" {
-  value = google_service_account.executor.email
+  value = module.google_service_account_executor.email
 }
 output "planner_email" {
-  value = google_service_account.planner.email
+  value = module.google_service_account_planner.email
 }
