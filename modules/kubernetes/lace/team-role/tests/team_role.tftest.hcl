@@ -6,6 +6,14 @@
 # namespaces (https://developer.hashicorp.com/terraform/language/tests and
 # https://developer.hashicorp.com/terraform/language/tests/mocking, fetched
 # 2026-12-08T18:06Z; mocking needs Terraform 1.7.0 or later).
+#
+# `./this` calls one module per managed resource. An `override_data` target names the data
+# source by its module's path, as in the mocking page's
+# `target = module.credentials.data.aws_s3_object.data_bucket`
+# (https://developer.hashicorp.com/terraform/language/tests/mocking, fetched
+# 2026-12-16T16:54Z). An assert reads a called module through its outputs: in an expression
+# `module.<name>.<attribute>` is that module's output of that name (terraform v1.14.0
+# internal/addrs/parse_ref.go:335-344, fetched 2026-12-16T16:54Z).
 
 mock_provider "kubernetes" {}
 
@@ -26,7 +34,7 @@ run "first_team_claims_shared" {
     ceiling_namespaces = ["shared"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
@@ -52,7 +60,7 @@ run "second_team_claims_shared" {
     ceiling_namespaces = ["shared"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
@@ -74,7 +82,7 @@ run "first_team_leaves_shared" {
     ceiling_namespaces = ["shared"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
@@ -97,7 +105,7 @@ run "second_team_still_claims_shared" {
     ceiling_namespaces = ["shared"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
@@ -126,7 +134,7 @@ run "claims_before_the_namespace_exists" {
     ceiling_namespaces = ["x", "y"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["x"] }
   }
   assert {
@@ -160,7 +168,7 @@ run "binds_in_the_namespace_once_it_exists" {
     ceiling_namespaces = ["x", "y"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["x", "y"] }
   }
   assert {
@@ -194,11 +202,11 @@ run "makes_a_runtime_identity" {
     ceiling_namespaces = ["apps"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["apps"] }
   }
   assert {
-    condition     = kubernetes_service_account_v1.this["run-release"].metadata[0].name == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release"
+    condition     = module.kubernetes_service_account_v1_this.this["run-release"].metadata[0].name == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release"
     error_message = "The runtime identity's account is not named team-<team_id>-run-release."
   }
   assert {
@@ -248,7 +256,7 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     ceiling_namespaces = ["shared"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["payments", "shared"] }
   }
   assert {
