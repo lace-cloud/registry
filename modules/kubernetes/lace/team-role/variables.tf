@@ -5,6 +5,13 @@ variable "apply_bindings" {
     namespace = string
   }))
 }
+variable "apply_plan_bindings" {
+  description = "Derived by Lace. Bindings for the apply account's plan identity, which a Runner's plan of the team's Stacks runs as: the plan twin of each ceiling the apply account holds, where it holds it, each shaped as in apply_bindings."
+  type = list(object({
+    ceiling   = string
+    namespace = string
+  }))
+}
 variable "ceiling_namespaces" {
   description = "Derived by Lace. The namespaces the cluster's ceilings name, each of which the cluster's connection makes a namespace role for: the team claims each of its namespaces that is one of them."
   type        = list(string)
@@ -45,6 +52,6 @@ variable "runtime_identities" {
   }
 }
 variable "team_id" {
-  description = "Derived by Lace. The Lace team that owns the role: its two ServiceAccounts are named team-<team_id>-apply and team-<team_id>-plan."
+  description = "Derived by Lace. The Lace team that owns the role: its ServiceAccounts are named team-<team_id>-apply, team-<team_id>-apply-plan, team-<team_id>-plan and, for each runtime identity, team-<team_id>-run-<name>."
   type        = string
 }
