@@ -1,20 +1,20 @@
 {
-  "treeHash": "6e07b9f54be021326f9558de42f738a3ab93acb469c0f461ecd93f18ccf252ac",
+  "treeHash": "837401c8e57d0cadd9636c97182c5509947d9d28aff4aed2a6720825338d2697",
   "entries": [
     {
       "rel": "README.md",
-      "size": 7488,
-      "sha256": "63bb61f9f6fafd79fcd94efbf6aa056c5de43ae5fa8a3486ea6b0fdb19aa0525"
+      "size": 8527,
+      "sha256": "50f45b34ce1342ec8a33ad421d0eadabf4e1050bf6196697325b7d85c9328dbe"
     },
     {
       "rel": "main.tf",
-      "size": 304,
-      "sha256": "a68fc7d72b2379ee6b138e5202aed4281a4fe92d5b5ebe7d336ad6886ed250b6"
+      "size": 359,
+      "sha256": "1301ca704bf1476101b5b9a0da4a181b73f64869c0539b77205b4cf5ab595e01"
     },
     {
       "rel": "manifest.yaml",
-      "size": 581,
-      "sha256": "68c0d075e527e51009bdbefb443dde6c643b1e0b19f5c243b6d13cef8890987f"
+      "size": 655,
+      "sha256": "83b27284747edb89a6c6bf700f4ab53ff0de16e1028f85a2fc60e5786f39c3d6"
     },
     {
       "rel": "outputs.tf",
@@ -23,8 +23,13 @@
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_machine_account/main.tf",
-      "size": 705,
-      "sha256": "b99da24fedecdf1a617ac0a5b3d3f54dcdced4bd869b30917de2a2298bfdbe5f"
+      "size": 997,
+      "sha256": "a4809b98ae5714843e1fb13457b8c2abc578e3938b2494f58d4a7010944cf8dc"
+    },
+    {
+      "rel": "this/kubernetes_cluster_role_binding_v1_machine_account/outputs.tf",
+      "size": 245,
+      "sha256": "de6def829dd7f6c951612b2e81466dada74370942d45d1593cf7855b91d87826"
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_machine_account/variables.tf",
@@ -38,8 +43,8 @@
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_namespace/main.tf",
-      "size": 815,
-      "sha256": "fb98ca97e6fcc3a6bcaf5bdaa232b89edf3a52940a344daa95c26e0fdae490a2"
+      "size": 1107,
+      "sha256": "f0578c1b1f4b86a505eae29bcb56e6b679d08be6015cbb3da15226f97f619642"
     },
     {
       "rel": "this/kubernetes_cluster_role_binding_v1_namespace/outputs.tf",
@@ -113,8 +118,8 @@
     },
     {
       "rel": "this/locals.tf",
-      "size": 1858,
-      "sha256": "6041805dbc010250adcf7bd46f86b87fd4e183a580ebdad5eb543554a54d304e"
+      "size": 2057,
+      "sha256": "659b72458460758d644faf2f3ddd5c0602899fff92fa34b1f38724c936170d56"
     },
     {
       "rel": "this/main.tf",
@@ -128,8 +133,8 @@
     },
     {
       "rel": "this/variables.tf",
-      "size": 537,
-      "sha256": "2015d54ebc042d1b798ee44dffc9e16708ceaea9c709be1f4305cf6afa466fd1"
+      "size": 647,
+      "sha256": "a08c4977c7f11ff85ac919a7b4379c3a92d98fc3697f00d9c8abdd0b5ac24881"
     },
     {
       "rel": "this/versions.tf",
@@ -138,8 +143,8 @@
     },
     {
       "rel": "variables.tf",
-      "size": 2528,
-      "sha256": "7e50db3772032ce80337d25d90bd4bb7d1fcbdbafeb9aa2d9e796e679f1d950c"
+      "size": 2959,
+      "sha256": "7911ed85fca2263df0bbd53984daf8a795e4a53ebb46179db0de73405f5cf0c8"
     },
     {
       "rel": "versions.tf",

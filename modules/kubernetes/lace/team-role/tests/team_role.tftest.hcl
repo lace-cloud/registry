@@ -211,8 +211,8 @@ run "makes_a_runtime_identity" {
         ci_origins = ["tco_release"]
       }
     }
-    machine_accounts    = []
-    ceiling_namespaces  = ["apps"]
+    machine_accounts   = []
+    ceiling_namespaces = ["apps"]
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
