@@ -224,7 +224,9 @@ run "makes_a_runtime_identity" {
     error_message = "The role claims a namespace for a runtime identity's binding."
   }
   assert {
-    condition     = output.runtime_identities == { release = { account = "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release", ci_origins = ["tco_release"] } }
+    # `==` holds only between values of one type (https://developer.hashicorp.com/terraform/language/expressions/operators),
+    # and the output is a map of objects holding a list, so each part is compared as its own type.
+    condition     = keys(output.runtime_identities) == tolist(["release"]) && output.runtime_identities["release"].account == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release" && output.runtime_identities["release"].ci_origins == tolist(["tco_release"])
     error_message = "The role outputs the runtime identity otherwise than by its account and origins."
   }
 }
