@@ -86,9 +86,11 @@ Its payload:
 
 ## How a finding moves
 
-- It resolves at the first scan whose list no longer holds its issue: the
-  issue was resolved, archived, deleted or merged into another, or has had no
-  event in the period Sentry's list searches.
+- It resolves at the first scan whose list no longer holds its issue, once a
+  read of the issue finds it gone from what the install watches: resolved,
+  archived, deleted or merged into another, or with no event in the period
+  Sentry's list searches. When that read gets no answer, the finding stays as
+  it is until the next scan.
 - An issue that comes back, listed again with a later event, reopens its
   finding: a regression ("A resolved issue that's come up again"), or an
   archived issue escalating
