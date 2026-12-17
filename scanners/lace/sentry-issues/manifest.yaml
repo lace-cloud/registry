@@ -1,0 +1,106 @@
+apiVersion: "1"
+axis: scanner
+author: lace
+name: sentry-issues
+version: v1.0.0
+displayName: Sentry Issues
+description: The unresolved issues Sentry lists for the projects and environments named for each Stack, read from one Sentry organization with the token of an internal integration whose Issue & Event permission is Read (scope event:read). Emits an application-issue finding for each issue, its severity the issue's priority, linking to the issue. A finding resolves at the first scan whose list no longer holds its issue, and reopens when Sentry lists the issue again with a later event. Requires the organization's data storage location, US or EU, shown on its settings page, or the https address of a self-hosted Sentry.
+categories:
+  - health
+runtime:
+  location: in-tree
+configSchema:
+  type: object
+  properties:
+    organization:
+      type: string
+      description: The slug of the Sentry organization to read.
+    dataStorageLocation:
+      type: string
+      enum:
+        - US
+        - EU
+      description: Where the Sentry organization stores its data, as its settings page shows it. US is read at us.sentry.io and EU at de.sentry.io. Give exactly one of dataStorageLocation and selfHostedUrl.
+    selfHostedUrl:
+      type: string
+      format: uri
+      description: The https address of a Sentry you host yourself, read in place of sentry.io. Give exactly one of dataStorageLocation and selfHostedUrl.
+    token:
+      type: string
+      secret: true
+      description: The token of a Sentry internal integration whose Issue & Event permission is Read (scope event:read). Lace stores it sealed, and no read returns it.
+    query:
+      type: string
+      description: Sentry search terms added after is:unresolved, narrowing the issues every Stack reads.
+    stacks:
+      type: array
+      minItems: 1
+      description: For each Stack this Scanner is bound to, the Sentry projects whose unresolved issues are its findings and, to narrow them, its environments. Each Stack is named once.
+      items:
+        type: object
+        properties:
+          stackId:
+            type: string
+            description: The Stack's id.
+          projects:
+            type: array
+            minItems: 1
+            items:
+              type: string
+            description: The Sentry projects whose issues land on the Stack, each by its slug or its id.
+          environments:
+            type: array
+            minItems: 1
+            items:
+              type: string
+            description: The Sentry environments the Stack's issues are narrowed to. Leave it out to read every environment.
+        required:
+          - stackId
+          - projects
+        additionalProperties: false
+  required:
+    - organization
+    - token
+    - stacks
+  additionalProperties: false
+outputs:
+  findings:
+    schemas:
+      application-issue:
+        type: object
+        properties:
+          shortId:
+            type: string
+            description: The issue's short id in Sentry.
+          project:
+            type: string
+            description: The slug of the Sentry project the issue is in.
+          level:
+            type: string
+            description: The issue's level in Sentry.
+          priority:
+            type:
+              - string
+              - "null"
+            description: The issue's priority in Sentry, high, medium or low; null where Sentry gives none.
+          issueCategory:
+            type: string
+            description: The issue's category in Sentry.
+          issueType:
+            type: string
+            description: The issue's type in Sentry.
+          substatus:
+            type:
+              - string
+              - "null"
+            description: The issue's substatus in Sentry; null where Sentry gives none.
+        required:
+          - shortId
+          - project
+          - level
+          - priority
+          - issueCategory
+          - issueType
+          - substatus
+        additionalProperties: false
+authors: []
