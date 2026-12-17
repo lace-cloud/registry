@@ -4,7 +4,7 @@ author: lace
 name: approval-policy
 version: v1.0.3
 displayName: Approval Policy
-description: Pre-apply approval gate. Resolves the approval ladder (auto-apply, lightweight audit, approval required, blocked) over an ordered rules document and gates the Run at pre_apply.
+description: Decides, before a Run applies, whether it goes ahead, waits for approval or is blocked. It answers from the ordered rules its Binding carries, and can let a Run go ahead and record it for review.
 categories:
   - governance
   - gating
