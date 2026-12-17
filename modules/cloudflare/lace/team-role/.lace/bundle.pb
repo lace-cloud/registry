@@ -1,7 +1,7 @@
 
-2.0bundle./team-role@0.0.1"ð
+2.0bundle./team-role@0.0.1"ò
 
-./team-role@0.0.1Ú
+./team-role@0.0.1Ü
 
 ./team-role0.0.1"›	
 x
@@ -40,9 +40,9 @@ this@0.0.1
 >= 1.3.
 
 cloudflare 
-cloudflare/cloudflare~> 5.29"Å
+cloudflare/cloudflare~> 5.29h"Ç
 
-this@0.0.1¶
+this@0.0.1¸
 this0.0.1"€
 å
 policiesÖlist(object({
@@ -75,4 +75,4 @@ this@0.0.1¶
 policiesJ'%
 
 cloudflare
-cloudflare/cloudflare
+cloudflare/cloudflareh
