@@ -1,17 +1,21 @@
+variable "accounts" {
+  description = "Two service accounts an org admin made in the project for this role alone: `write`, which holds roles and observer_roles, and `read`, which holds planner_roles. Null where the role names none, and the team's principal sets hold them."
+  type = object({
+    read  = string
+    write = string
+  })
+  default = null
+}
 variable "executor_member" {
-  description = "Derived by Lace. The principal set of the team's executor identity in the organization's workload identity pool: the one member granted Workload Identity User on the executor service account."
+  description = "Derived by Lace. The principal set of the role's executor identity in the organization's workload identity pool: it holds roles and observer_roles where the role names no accounts."
   type        = string
 }
 variable "name" {
-  description = "The executor service account's ID in the project. The planner is <name>-plan."
+  description = "The role's name, which Lace shows it by. It names nothing in Google Cloud: the role makes no account there."
   type        = string
-  validation {
-    condition     = can(regex("^[a-z][a-z0-9-]{4,23}[a-z0-9]$", var.name))
-    error_message = "name must be 6 to 25 lowercase letters, digits or hyphens, starting with a letter and ending with a letter or digit."
-  }
 }
 variable "observer_roles" {
-  description = "Derived by Lace. The project roles Lace's own reads of the project need, which the executor holds beside roles."
+  description = "Derived by Lace. The project roles Lace's own reads of the project need, held beside roles."
   type        = list(string)
 }
 variable "org_id" {
@@ -19,22 +23,22 @@ variable "org_id" {
   type        = string
 }
 variable "planner_member" {
-  description = "Derived by Lace. The principal set of the team's planner identity in the organization's workload identity pool: the one member granted Workload Identity User on the planner service account."
+  description = "Derived by Lace. The principal set of the role's planner identity in the organization's workload identity pool: it holds planner_roles where the role names no accounts."
   type        = string
 }
 variable "planner_roles" {
-  description = "Derived by Lace. The read roles the planner holds: the metadata a plan's refresh reads, and a content read only where one of roles carries it."
+  description = "Derived by Lace. The read roles a plan holds: the metadata a plan's refresh reads, and a content read only where one of roles carries it."
   type        = list(string)
 }
 variable "project_id" {
-  description = "Derived by Lace. The Google Cloud project an org admin connected, where both service accounts and their roles are made."
+  description = "Derived by Lace. The Google Cloud project an org admin connected, where the role's project roles are granted."
   type        = string
 }
 variable "roles" {
-  description = "The project roles the executor holds, each inside the project's ceiling."
+  description = "The project roles the team's Runs apply with, each inside the project's ceiling."
   type        = list(string)
 }
 variable "team_id" {
-  description = "Derived by Lace. The Lace team that owns the role: both service accounts' descriptions name it."
+  description = "Derived by Lace. The Lace team that owns the role."
   type        = string
 }
