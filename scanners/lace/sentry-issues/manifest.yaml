@@ -7,6 +7,7 @@ displayName: Sentry Issues
 description: The unresolved issues Sentry lists for the projects and environments named for each Stack, read from one Sentry organization with the token of an internal integration whose Issue & Event permission is Read (scope event:read). Emits an application-issue finding for each issue, its severity the issue's priority, linking to the issue. A finding resolves at the first scan whose list no longer holds its issue, and reopens when Sentry lists the issue again with a later event. Requires the organization's data storage location, US or EU, shown on its settings page, or the https address of a self-hosted Sentry.
 categories:
   - health
+provider: external:sentry
 runtime:
   location: in-tree
 configSchema:
