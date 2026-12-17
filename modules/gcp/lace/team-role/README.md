@@ -7,8 +7,7 @@ Only Lace runs this module, as the team's role Stack, and only as the
 project's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Google Cloud project**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Google Cloud**. A
-Runner plans the Stack and, once an admin of the team or an org admin approves,
-never the person who asked, applies it as the anchor. The anchor's Project IAM
+Runner plans the Stack and, once any approval passes, applies it as the anchor. The anchor's Project IAM
 Admin grant on the project lets it grant the ceiling's roles and Lace's read
 roles alone, which Google holds, but to any member
 ([limits on granting roles](https://docs.cloud.google.com/iam/docs/setting-limits-on-granting-roles)).
