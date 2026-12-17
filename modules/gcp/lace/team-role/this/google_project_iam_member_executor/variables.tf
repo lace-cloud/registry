@@ -1,4 +1,4 @@
-variable "executor" {
+variable "member" {
 }
 variable "observer_roles" {
 }

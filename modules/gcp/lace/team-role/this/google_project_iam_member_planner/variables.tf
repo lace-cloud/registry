@@ -1,4 +1,4 @@
-variable "planner" {
+variable "member" {
 }
 variable "planner_roles" {
 }
