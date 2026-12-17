@@ -1,8 +1,8 @@
 # Run Whisperer
 
-Preview advisory layer. Reads the plan a Preview shows — a plan you preview
-before submitting it, or a submitted Run's plan at its `post_plan` — and
-surfaces up to four signals:
+Answers at Preview. Reads the plan a Preview shows — a plan you preview before
+submitting it, or a submitted Run's plan at its `post_plan` — and surfaces up
+to four signals:
 
 1. **Own-history similarity** — vector match against your org's past
    Runs whose plan-diff is structurally similar AND whose outcome went

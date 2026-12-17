@@ -1,7 +1,8 @@
 # Incident Opener
 
 Opens an incident when a Scanner finds something serious, and resolves it when
-what it found is resolved. Bind it on the `scanner` producer, org-wide.
+what it found is resolved. Bind it on the `scanner` producer, org-wide. An org
+admin installs and binds it.
 
 - A findings batch whose peak severity reaches `minSeverity` opens one incident
   for the install. While that incident is open, later batches link their
@@ -21,3 +22,5 @@ what it found is resolved. Bind it on the `scanner` producer, org-wide.
 
 Two Bindings on one install can split the work with a `payloadFilter` (for
 example on `scannerName`), each naming its own assignee.
+
+See [Incidents](https://lace.cloud/docs/portal/observatory#incidents) in the guide.
