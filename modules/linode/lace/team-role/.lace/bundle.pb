@@ -1,6 +1,6 @@
 
-2.0bundle./team-role@0.0.1"¸
-./team-role@0.0.1¢
+2.0bundle./team-role@0.0.1"º
+./team-role@0.0.1¤
 ./team-role0.0.1"÷
 z
 namestring"hThe role's name, which Lace shows it by. It names nothing in Akamai Cloud: the role makes nothing there.
@@ -21,9 +21,9 @@ this@0.0.1
 thisscopesJ,
 >= 1.3"
 linode
-linode/linode~> 4.10"ð
+linode/linode~> 4.10h"ò
 
-this@0.0.1á
+this@0.0.1ã
 this0.0.1"0
 
 scopeslist(string)
@@ -38,4 +38,4 @@ $
 
 scopesscopesJ$"
 linode
-linode/linode~> 4.10
+linode/linode~> 4.10h

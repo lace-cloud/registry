@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "4",
-  "treeHash": "73bcca7ca2e043f6f97e001a3db1b8011ad11bd8b66e0a438fe90d043f7ce6d2",
+  "schemaVersion": "5",
+  "treeHash": "14812a1e9805611d969d6685f1c5f116eb2e426d65cd8d5d186d80614372293c",
   "verdict": "already-lace-style",
-  "certifierVersion": "v2.68.0",
+  "certifierVersion": "dev",
   "bundle": {
-    "length": 6739,
-    "sha256": "1e95ce9398e6f2252d1224daaae518fc20c4f715b21e04a9a614cdd164bb17ce"
+    "length": 10891,
+    "sha256": "d5e6b8660a2ba62d9c9b2421564bd7de309626e44813aedfd1fd58ee4d77fe36"
   },
   "modules": [],
   "reasons": [],

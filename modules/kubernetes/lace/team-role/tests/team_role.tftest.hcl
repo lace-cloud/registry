@@ -6,6 +6,14 @@
 # namespaces (https://developer.hashicorp.com/terraform/language/tests and
 # https://developer.hashicorp.com/terraform/language/tests/mocking, fetched
 # 2026-12-08T18:06Z; mocking needs Terraform 1.7.0 or later).
+#
+# `./this` calls one module per managed resource. An `override_data` target names the data
+# source by its module's path, as in the mocking page's
+# `target = module.credentials.data.aws_s3_object.data_bucket`
+# (https://developer.hashicorp.com/terraform/language/tests/mocking, fetched
+# 2026-12-16T16:54Z). An assert reads a called module through its outputs: in an expression
+# `module.<name>.<attribute>` is that module's output of that name (terraform v1.14.0
+# internal/addrs/parse_ref.go:335-344, fetched 2026-12-16T16:54Z).
 
 mock_provider "kubernetes" {}
 
@@ -19,22 +27,24 @@ run "first_team_claims_shared" {
     source = "./this"
   }
   variables {
-    team_id            = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
-    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["shared"]
+    team_id             = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+    apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["shared"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b-apply:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].metadata[0].name == "team-0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b-apply:namespace:shared"
     error_message = "The first team's claim on shared is not named for its apply account."
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].role_ref[0].name == "lace:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].role_ref[0].name == "lace:namespace:shared"
     error_message = "The first team's claim on shared binds another role than shared's name role."
   }
 }
@@ -45,18 +55,20 @@ run "second_team_claims_shared" {
     source = "./this"
   }
   variables {
-    team_id            = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
-    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["shared"]
+    team_id             = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
+    apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["shared"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
     error_message = "The second team's claim on shared is not named for its apply account."
   }
 }
@@ -67,18 +79,20 @@ run "first_team_leaves_shared" {
     source = "./this"
   }
   variables {
-    team_id            = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
-    apply_bindings     = []
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["shared"]
+    team_id             = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+    apply_bindings      = []
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["shared"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
     error_message = "The first team still claims shared after its role left it."
   }
 }
@@ -90,18 +104,20 @@ run "second_team_still_claims_shared" {
     source = "./this"
   }
   variables {
-    team_id            = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
-    apply_bindings     = [{ ceiling = "deployer", namespace = "shared" }]
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["shared"]
+    team_id             = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
+    apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["shared"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["shared"] }
   }
   assert {
-    condition     = kubernetes_cluster_role_binding_v1.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
+    condition     = module.kubernetes_cluster_role_binding_v1_namespace.namespace["shared"].metadata[0].name == "team-7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a-apply:namespace:shared"
     error_message = "The second team lost its claim on shared when the first team left it."
   }
 }
@@ -121,20 +137,22 @@ run "claims_before_the_namespace_exists" {
       { ceiling = "deployer", namespace = "x" },
       { ceiling = "deployer", namespace = "y" },
     ]
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["x", "y"]
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["x", "y"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["x"] }
   }
   assert {
-    condition     = toset(keys(kubernetes_cluster_role_binding_v1.namespace)) == toset(["x", "y"])
+    condition     = toset(keys(module.kubernetes_cluster_role_binding_v1_namespace.namespace)) == toset(["x", "y"])
     error_message = "The role does not claim both of its namespaces."
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["x/apply:deployer"])
     error_message = "The role makes a RoleBinding in a namespace the cluster does not hold, or none in x."
   }
   assert {
@@ -155,16 +173,18 @@ run "binds_in_the_namespace_once_it_exists" {
       { ceiling = "deployer", namespace = "x" },
       { ceiling = "deployer", namespace = "y" },
     ]
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["x", "y"]
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["x", "y"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["x", "y"] }
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["x/apply:deployer", "y/apply:deployer"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["x/apply:deployer", "y/apply:deployer"])
     error_message = "The plan after y exists does not add the RoleBinding in y."
   }
 }
@@ -181,9 +201,10 @@ run "makes_a_runtime_identity" {
     source = "./this"
   }
   variables {
-    team_id        = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
-    apply_bindings = []
-    plan_bindings  = []
+    team_id             = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
+    apply_bindings      = []
+    apply_plan_bindings = []
+    plan_bindings       = []
     runtime_identities = {
       release = {
         bindings   = [{ ceiling = "deployer", namespace = "apps" }]
@@ -194,23 +215,25 @@ run "makes_a_runtime_identity" {
     ceiling_namespaces = ["apps"]
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["apps"] }
   }
   assert {
-    condition     = kubernetes_service_account_v1.this["run-release"].metadata[0].name == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release"
+    condition     = module.kubernetes_service_account_v1_this.this["run-release"].metadata[0].name == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release"
     error_message = "The runtime identity's account is not named team-<team_id>-run-release."
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["apps/run-release:deployer"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["apps/run-release:deployer"])
     error_message = "The runtime identity's account holds no RoleBinding in apps, or another."
   }
   assert {
-    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
     error_message = "The role claims a namespace for a runtime identity's binding."
   }
   assert {
-    condition     = output.runtime_identities == { release = { account = "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release", ci_origins = ["tco_release"] } }
+    # `==` holds only between values of one type (https://developer.hashicorp.com/terraform/language/expressions/operators),
+    # and the output's type is the module's, not a literal's, so the two are compared as the JSON each encodes to.
+    condition     = jsonencode(output.runtime_identities) == jsonencode({ release = { account = "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release", ci_origins = ["tco_release"] } })
     error_message = "The role outputs the runtime identity otherwise than by its account and origins."
   }
 }
@@ -220,9 +243,10 @@ run "makes_a_runtime_identity" {
 run "refuses_a_runtime_identity_named_outside_a_dns_label" {
   command = plan
   variables {
-    team_id        = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
-    apply_bindings = []
-    plan_bindings  = []
+    team_id             = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
+    apply_bindings      = []
+    apply_plan_bindings = []
+    plan_bindings       = []
     runtime_identities = {
       Release = { bindings = [], ci_origins = [] }
     }
@@ -241,26 +265,87 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     source = "./this"
   }
   variables {
-    team_id            = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
-    apply_bindings     = [{ ceiling = "reader", namespace = "payments" }]
-    plan_bindings      = []
-    machine_accounts   = []
-    ceiling_namespaces = ["shared"]
+    team_id             = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
+    apply_bindings      = [{ ceiling = "reader", namespace = "payments" }]
+    apply_plan_bindings = []
+    plan_bindings       = []
+    machine_accounts    = []
+    ceiling_namespaces  = ["shared"]
+    runtime_identities  = {}
   }
   override_data {
-    target = data.kubernetes_all_namespaces.this
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["payments", "shared"] }
   }
   assert {
-    condition     = toset(keys(kubernetes_role_binding_v1.this)) == toset(["payments/apply:reader"])
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["payments/apply:reader"])
     error_message = "The role makes no RoleBinding in payments for the ceiling it binds there."
   }
   assert {
-    condition     = length(kubernetes_cluster_role_binding_v1.namespace) == 0
+    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
     error_message = "The role claims payments, a namespace no ceiling names."
   }
   assert {
     condition     = output.team_namespaces == tolist(["payments"])
     error_message = "The role outputs other namespaces than those its apply bindings name."
+  }
+}
+
+# A team's role with an apply binding in payments, its plan twin there and one machine
+# account, builder: the plan identity's account, its RoleBinding to the plan twin, and each
+# claim binding the apply account and the plan identity.
+run "claims_bind_the_apply_account_and_its_plan_identity" {
+  state_key = "plan_identity"
+  module {
+    source = "./this"
+  }
+  variables {
+    team_id             = "2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d"
+    apply_bindings      = [{ ceiling = "deployer", namespace = "payments" }]
+    apply_plan_bindings = [{ ceiling = "deployer:dry-run", namespace = "payments" }]
+    plan_bindings       = []
+    machine_accounts    = ["builder"]
+    ceiling_namespaces  = ["payments"]
+    runtime_identities  = {}
+  }
+  override_data {
+    target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
+    values = { namespaces = ["payments"] }
+  }
+  # Breaks when the plan identity's account is named otherwise than the apply account's
+  # name, then -plan: Lace reads no output for it and mints a Runner's plan a token for
+  # that name, so the plan would find no account.
+  assert {
+    condition     = module.kubernetes_service_account_v1_this.this["apply-plan"].metadata[0].name == "${output.apply_account}-plan"
+    error_message = "The plan identity's account is not named for the apply account, then -plan."
+  }
+  # Breaks when the plan identity holds no plan twin where the apply account holds the
+  # ceiling, or holds the ceiling itself, so a Runner's plan reads nothing there or holds
+  # the apply's writes.
+  assert {
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["payments/apply:deployer", "payments/apply-plan:deployer:dry-run"])
+    error_message = "The role does not bind the apply account to deployer and its plan identity to deployer's plan twin in payments, and nothing else."
+  }
+  assert {
+    condition     = module.kubernetes_role_binding_v1_this.this["payments/apply-plan:deployer:dry-run"].role_ref[0].name == "lace:ceiling:deployer:dry-run"
+    error_message = "The plan identity's RoleBinding in payments binds another role than deployer's plan twin."
+  }
+  # Breaks when the plan identity holds no claim on a namespace, so a Runner's dry run of
+  # what the apply makes there is refused by the cluster's rules the apply passes.
+  assert {
+    condition = [for subject in module.kubernetes_cluster_role_binding_v1_namespace.namespace["payments"].subject : subject.name] == [
+      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply",
+      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply-plan",
+    ]
+    error_message = "The claim on payments does not bind the apply account and its plan identity."
+  }
+  # Breaks when the plan identity holds no claim on a machine account, so a Runner's dry
+  # run of a machine the apply runs as that account is refused.
+  assert {
+    condition = [for subject in module.kubernetes_cluster_role_binding_v1_machine_account.machine_account["builder"].subject : subject.name] == [
+      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply",
+      "team-2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d-apply-plan",
+    ]
+    error_message = "The claim on machine account builder does not bind the apply account and its plan identity."
   }
 }

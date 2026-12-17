@@ -8,8 +8,9 @@ cluster's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Kubernetes cluster**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Kubernetes**. A
 Runner plans the Stack and, once the Run's approvals pass, applies it as the
-anchor. The team's connection then uses `apply_account` and `plan_account`,
-and records `runtime_identities`, whose accounts the team's CI jobs act as.
+anchor. The team's connection then uses `apply_account`, its plan identity and
+`plan_account`, and records `runtime_identities`, whose accounts the team's CI
+jobs act as.
 **Change permissions** on the connection page starts a new Run on the same
 Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
 
@@ -24,13 +25,22 @@ so the ServiceAccount and its Secrets sit together there.
 
 - **The apply account**, `lace/team-<team_id>-apply`, which the team's Runs
   apply as, holding each of `apply_bindings`.
+- **The apply account's plan identity**, `lace/team-<team_id>-apply-plan`,
+  which a Runner's plan of the team's Stacks runs as, holding each of
+  `apply_plan_bindings`: the plan twin of each ceiling the apply account
+  holds, where it holds it. A plan twin is the ClusterRole
+  `lace:ceiling:<ceiling>:dry-run` the anchor made beside the ceiling: the
+  ceiling's verbs narrowed to the reads, the writes a dry run sends
+  (`create`, `update` and `patch`) and `escalate` and `bind`. The cluster's
+  admission rule refuses this account every write that is not a dry run. Lace
+  reads no output for it: its name is the apply account's, then `-plan`.
 - **The plan account**, `lace/team-<team_id>-plan`, which a plan on a person's
   machine reads as, holding each of `plan_bindings`.
 - **Each runtime identity's account**, `lace/team-<team_id>-run-<name>` for
   each of `runtime_identities`, which a CI job of one of the trusted CI origins
   the identity trusts acts as, holding each of the identity's `bindings`. Its
   name holds `run-`, so no runtime identity's account is ever named as the
-  apply or plan account.
+  apply account, its plan identity or the plan account.
 
 Each binding gives its ServiceAccount one of the cluster's ceilings, the
 ClusterRole `lace:ceiling:<ceiling>` an org admin set when connecting the
@@ -49,7 +59,10 @@ since Kubernetes rejects a request in a namespace that does not exist
 ([NamespaceLifecycle](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#namespacelifecycle)).
 A namespace made after an apply holds its RoleBindings from the next apply.
 
-The apply account also holds the team's claims, each a ClusterRoleBinding:
+The apply account and its plan identity hold the team's claims, each a
+ClusterRoleBinding naming both, since a Runner's plan dry-runs as the plan
+identity and meets the cluster's rules as the apply does. The plan account
+and a runtime identity's account hold none:
 
 - **On each of the team's namespaces that a ceiling names**, every namespace
   in which `apply_bindings` hold a ceiling and that is one of
@@ -100,6 +113,7 @@ Lace refuses a Stack that sets any of them:
 
 | Variable | What Lace sets |
 |---|---|
+| `apply_plan_bindings` | The plan twin of each ceiling of `apply_bindings`, in the same place, as `apply_bindings` is shaped. |
 | `team_id` | The team the role belongs to, which every ServiceAccount's name carries. |
 | `machine_accounts` | Each machine account the cluster's connection lists that one of the team's connections to the account hosting the cluster may act as; none for a destroy. |
 | `ceiling_namespaces` | Each namespace the cluster's ceilings name, the namespaces the team may claim; none for a destroy. |
@@ -118,8 +132,8 @@ marks sensitive, so each states `sensitive = false`.
 
 ## Version
 
-This module is at 2.0.0, a major version
+This module is at 2.0.1. Its major version is 2
 ([Semantic Versioning 2.0.0](https://semver.org/): "MAJOR version when you
 make incompatible API changes"): Lace requires its output `team_namespaces`
-and derives its variables `machine_accounts` and `ceiling_namespaces`, which
-no 1.x release has.
+and derives its variables `apply_plan_bindings`, `machine_accounts` and
+`ceiling_namespaces`, which no 1.x release has.

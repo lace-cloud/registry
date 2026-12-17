@@ -2,9 +2,9 @@ apiVersion: '1'
 axis: module
 author: lace
 name: team-role
-version: v2.0.0
+version: v2.0.1
 displayName: "Team Role"
-description: "A Lace team's Kubernetes ServiceAccounts in a cluster: one the team's Runs apply as, one a person's plan reads as and one for each runtime identity the team's CI jobs act as, each bound only to the cluster's ceiling roles, and the apply account's claims on the team's namespaces and machine accounts"
+description: "A Lace team's Kubernetes ServiceAccounts in a cluster: one the team's Runs apply as, its plan identity a Runner's plan dry-runs as, one a person's plan reads as and one for each runtime identity the team's CI jobs act as, each bound only to the cluster's ceiling roles, and the claims of the apply account and its plan identity on the team's namespaces and machine accounts"
 categories: [iam, security, identity]
 configSchema:
   type: object
