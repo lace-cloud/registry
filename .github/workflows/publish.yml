@@ -19,5 +19,5 @@ jobs:
       - uses: lace-cloud/actions/registry-publish@v1
         with:
           organization: lace
-          api-url: ${{ github.ref_name == 'main' && 'https://lace.cloud' || 'https://qa.lace.cloud' }}
+          api-url: ${{ github.ref_name == 'main' && 'https://lace.cloud' || 'https://qa.lace-qa.workers.dev' }}
           path: ${{ inputs.path }}
