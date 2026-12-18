@@ -2,9 +2,9 @@ apiVersion: '1'
 axis: handler
 author: lace
 name: content-policy
-version: v1.0.1
+version: v1.0.2
 displayName: Content Policy
-description: Evaluates an authored rules document against the plan at pre_apply and denies changes that violate a rule — the native DSL content gate (PDP handler), answering "is this change permitted at all" rather than approval-policy's "who must sign off".
+description: Blocks a Run, before it applies, when its plan breaks one of your organization's rules. It answers whether a change is allowed at all; the Approval Policy answers who must approve it.
 categories:
   - governance
   - gating
