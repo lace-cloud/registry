@@ -2,9 +2,9 @@ apiVersion: "1"
 axis: scanner
 author: lace
 name: cost-anomalies
-version: v1.0.0
+version: v1.0.1
 displayName: Cost Anomalies
-description: US-dollar spend that departed from its own trailing baseline, on every cloud, computed by Lace over the cost.daily series lace/cost writes. Emits cost-anomaly findings. Requires the cloud account that holds the organization's billing, connected with billing turned on.
+description: Spend in US dollars that rises well above its own recent average, on every cloud whose cost Lace reads; a finding for each. Needs the cloud account that holds your organization's billing, connected with billing turned on.
 categories:
   - cost
   - anomalies
