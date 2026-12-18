@@ -1,8 +1,7 @@
-# .github/workflows/publish.yml
 name: publish
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   workflow_dispatch:
     inputs:
       path:
@@ -13,11 +12,21 @@ permissions:
   id-token: write
 jobs:
   publish:
+    # Production's trusted CI origin is this workflow on main: a dispatch
+    # from any other branch publishes nothing.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: lace-cloud/actions/registry-publish@v1
         with:
           organization: lace
-          api-url: ${{ github.ref_name == 'main' && 'https://lace.cloud' || 'https://qa.lace-qa.workers.dev' }}
+          api-url: https://lace.cloud
           path: ${{ inputs.path }}
+          # Lace's defaults: each Lace's own deploy publishes them from the
+          # copy it vendors at a commit of this repository.
+          skip: >-
+            agents/lace/*
+            handlers/lace/*
+            scanners/lace/*
+            modules/*/lace/*

@@ -1,11 +1,17 @@
 # registry
 
-Lace's own registry repository. The `lace` organization publishes the default
-modules, scanners, handlers and agents that every Lace organization can install
-from here. It publishes through the same two GitHub Actions any organization's
-registry repository uses, from [`lace-cloud/actions`](https://github.com/lace-cloud/actions):
+Lace's own registry repository. It holds the `lace` organization's artifacts:
+the default modules, scanners, handlers and agents every Lace organization
+installs, and Lace's catalog modules. It runs the same two GitHub Actions any
+organization's registry repository uses, from
+[`lace-cloud/actions`](https://github.com/lace-cloud/actions):
 `lace-cloud/actions/registry-check` on pull requests and
-`lace-cloud/actions/registry-publish` on merges.
+`lace-cloud/actions/registry-publish` on merges to `main`.
+
+Lace's defaults reach each Lace from that Lace's own deploy: Lace vendors them
+from a commit of this repository, and every deploy publishes the copy its
+commit holds. This repository's publish leaves them alone and publishes the
+catalog modules.
 
 To run a registry repository for your own organization, follow
 [Publishing to the registry from CI](https://lace.cloud/docs/registry-publishing).
@@ -24,18 +30,23 @@ A scanner, handler or agent is a directory `<axis>/<author>/<name>/` holding
 `manifest.yaml` and `README.md`; Lace's defaults live under `<axis>/lace/`. A
 module is a directory under its system's, `modules/<system>/`, holding
 `manifest.yaml`, `README.md` and its `*.tf` files, as in
-`modules/aws/lace/team-role/`. Its manifest names it, not its path.
+`modules/aws/lace/team-role/`. Its manifest names it, not its path. Lace's
+default modules live under `modules/<system>/lace/`; the catalog modules under
+`modules/<system>/<service>/<resource>/`.
 
 ## Workflows
 
 | File | Runs on | What it does |
 |---|---|---|
-| `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against the Lace a merge would publish to (QA, https://qa.lace-qa.workers.dev, for `develop`; production, https://lace.cloud, for `main`): the registry's publish validator (`lace registry validate`) on its manifest and README, a version the registry does not already hold at the manifest's identity, and for a module a `lace module validate` verdict of `already-lace-style`. |
-| `publish.yml` | a push to `main` or `develop`, or a dispatch on either | `registry-publish` publishes every manifest the push changed, or the one directory a dispatch names as `path`. `main` publishes to production, https://lace.cloud; `develop` publishes to QA, https://qa.lace-qa.workers.dev; each as a trusted CI origin of the `lace` organization there. |
+| `check.yml` | a pull request to `develop` or `main` | `registry-check` checks every manifest the pull request changes against a Lace (QA, https://qa.lace-qa.workers.dev, for `develop`; production, https://lace.cloud, for `main`): for a module, a `lace module validate` verdict of `already-lace-style`; the registry's publish validator (`lace registry validate`) on its manifest and README; and its version's standing in that Lace (`lace registry validate --standing`): a version it does not hold and has not withdrawn passes, as does one it holds with this same content, and one it holds with other content, or has withdrawn, fails. |
+| `publish.yml` | a push to `main`, or a dispatch on `main` | `registry-publish` publishes to production, https://lace.cloud, as a trusted CI origin of the `lace` organization there, every manifest the push changed, or the one directory a dispatch names as `path`, except the directories Lace's deploys publish: its `skip` names `agents/lace/*`, `handlers/lace/*`, `scanners/lace/*` and `modules/*/lace/*`, so it leaves out each changed default and refuses a dispatch of one. |
 
 `check.yml` and `publish.yml` are the two files the publishing guide gives every
 organization, `publish.yml` with the hand republish the `registry-publish` action
-documents; this repository runs exactly those two.
+documents and the `skip` its README describes for directories another publisher
+publishes. Lace's API holds every commit Lace vendors to that `skip`: its
+`test:registry-pin` fails unless the pinned commit's publish names exactly the
+directories Lace vendors.
 
 ## Branches
 
@@ -43,25 +54,36 @@ documents; this repository runs exactly those two.
 feature/* → develop → main
 ```
 
-A pull request into `develop` is checked. A `develop` → `main` pull request is
-checked again. Merging into `develop` publishes to QA; merging `develop` into
-`main` publishes to production.
+A pull request into `develop` is checked against QA, and a `develop` → `main`
+pull request against production. Merging into `develop` publishes nothing;
+merging `develop` into `main` publishes the catalog modules it changed to
+production.
+
+A default changes in this order, and no step waits on a later one:
+
+1. Push the change to a branch of this repository.
+2. Lace vendors that commit (its pin may name a commit on any branch).
+3. Lace's `develop` takes it, and QA's deploy publishes it.
+4. Lace's `main` takes it, and production's deploy publishes it.
+5. The pull requests carrying it into `develop` and then `main` pass their
+   check: the Lace each is checked against already holds the version with the
+   same content (`same`). A default whose manifest names code Lace runs
+   in-tree validates once that Lace runs the code.
 
 ## Publishing identity
 
 The publish job holds no Lace credential: it publishes with its own GitHub
-Actions ID token, which each Lace deployment takes from the origins the `lace`
+Actions ID token, which production takes from the origin the `lace`
 organization there registered (Settings → Trusted CI origins), with the public
 publish grant:
 
 | Origin | Registered in | Publishes to |
 |---|---|---|
 | `publish.yml` on `refs/heads/main` | the production `lace` organization | https://lace.cloud |
-| `publish.yml` on `refs/heads/develop` | the QA `lace` organization | https://qa.lace-qa.workers.dev |
 
 A job of an origin not yet registered is refused and presents itself to the
-`lace` organization, whose admin registers it. Whoever can push to `main` or
-`develop` can publish to that environment.
+`lace` organization, whose admin registers it. Whoever can push to `main` can
+publish the catalog modules to production.
 
 ## Manifest envelope
 
@@ -113,7 +135,8 @@ axis needs.
 - A release is its identity and its version: `(axis, author, name, version)`,
   and for a module `(author, name, system, version)`.
 - Publishing is idempotent on the release and the manifest's content.
-  Re-publishing identical content reports `unchanged`.
+  Re-publishing identical content reports `unchanged`, and the check passes a
+  version a Lace already holds with identical content.
 - A manifest is immutable per release. Publishing different content at a
   release that already exists is refused with `409`. Bump `version` to ship a
   change.
@@ -135,20 +158,19 @@ gh pr create --base develop
 
 ## Troubleshooting
 
-### The publish job fails with `publish is CI-only: refused for a run of … this token publishes from another repository` or `… another branch`
+### The publish job is refused and presents itself to the `lace` organization
 
-The secret holds a token minted for another repository or branch. Mint a new
-`registry:publish` token in that environment's `lace` organization naming
-`lace-cloud/registry` and the branch in the table above, and replace the
-secret.
+No trusted CI origin of the production `lace` organization admits the job: a
+first run, or a run of another workflow or branch. An admin of that
+organization registers the origin in the table above (Settings → Trusted CI
+origins) with the public publish grant; run the job again.
 
-### The publish job fails with `no token`
+### The check fails with `which the registry already holds with other content`
 
-The secret the workflow passes is not set. Add it as in the table above.
-
-### The publish job fails with `401`
-
-The token in the secret was revoked or has expired. Mint a new one as above.
+The Lace the pull request is checked against holds this version with other
+content, or under the other visibility. Bump `version` in the manifest and push
+again. For a default, Lace vendors the new version (above) before the pull
+request passes.
 
 ### The publish job fails with `Manifest already published at this identity with different content`
 
