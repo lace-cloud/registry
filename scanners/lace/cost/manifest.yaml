@@ -2,9 +2,9 @@ apiVersion: "1"
 axis: scanner
 author: lace
 name: cost
-version: v1.0.1
+version: v1.1.0
 displayName: Cost Scanner
-description: Daily cost on each cloud whose billing you connected, with its month-to-month trend, each team's share and, on AWS, its forecast. Needs the cloud account that holds your organization's billing, connected with billing turned on.
+description: Daily cost on each cloud whose billing you connected, with its month-to-month trend, each team's share, each Stack's share where the cloud's bill names resources and, on AWS, its forecast. Needs the cloud account that holds your organization's billing, connected with billing turned on.
 categories:
   - cost
   - finops
@@ -43,4 +43,8 @@ outputs:
           - forecastAmortizedCost
           - forecastLowerBound
           - forecastUpperBound
+      cost.by_stack:
+        granularity: monthly
+        dimensions: [stackId, account, day]
+        metrics: [EffectiveCost, BilledCost]
 authors: []
