@@ -2,9 +2,9 @@ apiVersion: "1"
 axis: scanner
 author: lace
 name: cost
-version: v1.0.0
+version: v1.0.1
 displayName: Cost Scanner
-description: Daily cost on every cloud the organization holds billing on, read through the anchor of each cloud account that holds it. Emits cost.daily, cost.attribution_by_team and cost.forecast time series, and cost.monthly_trend snapshots. Requires the cloud account that holds the organization's billing, connected with billing turned on.
+description: Daily cost on each cloud whose billing you connected, with its month-to-month trend, each team's share and, on AWS, its forecast. Needs the cloud account that holds your organization's billing, connected with billing turned on.
 categories:
   - cost
   - finops
