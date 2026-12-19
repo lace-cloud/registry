@@ -1,13 +1,12 @@
 locals {
   # Each account's bindings by its key, which ends its name, team-<team_id>-<key>: the apply
-  # account, its plan identity and the plan account, and each runtime identity's, keyed
-  # run-<name>, so no runtime identity's account is ever named as one of those three. Lace
-  # names the plan identity from the apply account's name, with -plan after it, so its key
-  # is the apply account's, then -plan.
-  accounts = merge(
-    { apply = var.apply_bindings, "apply-plan" = var.apply_plan_bindings, plan = var.plan_bindings },
-    { for name, identity in var.runtime_identities : "run-${name}" => identity.bindings },
-  )
+  # account, its plan identity and the plan account. Lace names the plan identity from the
+  # apply account's name, with -plan after it, so its key is the apply account's, then -plan.
+  accounts = {
+    apply        = var.apply_bindings
+    "apply-plan" = var.apply_plan_bindings
+    plan         = var.plan_bindings
+  }
   # A binding listed twice is one grant, made once.
   bindings = distinct(flatten([
     for account, bindings in local.accounts : [
