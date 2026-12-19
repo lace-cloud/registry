@@ -1,5 +1,4 @@
-# Plans and applies of the module's resources (`./this`), and a plan of the module's root for
-# its variables' checks, against a mocked provider: no
+# Plans and applies of the module's resources (`./this`) against a mocked provider: no
 # cluster and no credential. `terraform test` runs it from the module's root, each run's
 # `module` block naming the module it runs and each `state_key` the state it keeps, so a
 # run per role Stack keeps a state of its own; `override_data` gives the cluster's
@@ -33,7 +32,6 @@ run "first_team_claims_shared" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -61,7 +59,6 @@ run "second_team_claims_shared" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -85,7 +82,6 @@ run "first_team_leaves_shared" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -110,7 +106,6 @@ run "second_team_still_claims_shared" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -141,7 +136,6 @@ run "claims_before_the_namespace_exists" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["x", "y"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -177,7 +171,6 @@ run "binds_in_the_namespace_once_it_exists" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["x", "y"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -189,69 +182,44 @@ run "binds_in_the_namespace_once_it_exists" {
   }
 }
 
-# A runtime identity release bound in namespace apps and trusting one origin: its account
-# team-<team_id>-run-release with its RoleBinding in apps, no claim, and the identity output
-# with its account and origins. Breaks when a runtime identity's account is named apart from
-# the name Lace reads back (`runtimeAccountName`), when it is given the apply account's
-# claims, and when its output drops the origins it trusts.
-run "makes_a_runtime_identity" {
+# A team's role with bindings for its apply account, its plan twin and its plan account:
+# exactly three ServiceAccounts, each named team-<team_id>-<key>. Breaks when the module
+# makes an account beyond the three Lace mints tokens for, which would hold the team's
+# ceilings with no Run behind it, or names one otherwise than Lace reads it.
+run "makes_the_three_accounts_alone" {
   command   = plan
-  state_key = "runtime_identity"
+  state_key = "three_accounts"
   module {
     source = "./this"
   }
   variables {
     team_id             = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
-    apply_bindings      = []
-    apply_plan_bindings = []
-    plan_bindings       = []
-    runtime_identities = {
-      release = {
-        bindings   = [{ ceiling = "deployer", namespace = "apps" }]
-        ci_origins = ["tco_release"]
-      }
-    }
-    machine_accounts   = []
-    ceiling_namespaces = ["apps"]
+    apply_bindings      = [{ ceiling = "deployer", namespace = "apps" }]
+    apply_plan_bindings = [{ ceiling = "deployer:dry-run", namespace = "apps" }]
+    plan_bindings       = [{ ceiling = "reader", namespace = "apps" }]
+    machine_accounts    = []
+    ceiling_namespaces  = ["apps"]
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
     values = { namespaces = ["apps"] }
   }
   assert {
-    condition     = module.kubernetes_service_account_v1_this.this["run-release"].metadata[0].name == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release"
-    error_message = "The runtime identity's account is not named team-<team_id>-run-release."
+    condition = toset([for account in module.kubernetes_service_account_v1_this.this : account.metadata[0].name]) == toset([
+      "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-apply",
+      "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-apply-plan",
+      "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-plan",
+    ])
+    error_message = "The role makes other ServiceAccounts than the apply account, its plan identity and the plan account."
   }
   assert {
-    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["apps/run-release:deployer"])
-    error_message = "The runtime identity's account holds no RoleBinding in apps, or another."
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["apps/apply:deployer", "apps/apply-plan:deployer:dry-run", "apps/plan:reader"])
+    error_message = "The role does not bind each of its three accounts to its ceiling in apps, and nothing else."
   }
   assert {
-    condition     = length(module.kubernetes_cluster_role_binding_v1_namespace.namespace) == 0
-    error_message = "The role claims a namespace for a runtime identity's binding."
+    condition     = output.plan_account == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-plan"
+    error_message = "The role outputs another plan account than team-<team_id>-plan."
   }
-  assert {
-    # `==` holds only between values of one type (https://developer.hashicorp.com/terraform/language/expressions/operators),
-    # and the output's type is the module's, not a literal's, so the two are compared as the JSON each encodes to.
-    condition     = jsonencode(output.runtime_identities) == jsonencode({ release = { account = "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-run-release", ci_origins = ["tco_release"] } })
-    error_message = "The role outputs the runtime identity otherwise than by its account and origins."
-  }
-}
-
-# A runtime identity named outside a DNS label. Breaks when the module makes an account
-# whose name Lace reads as no team's account, or none Kubernetes admits.
-run "refuses_a_runtime_identity_named_outside_a_dns_label" {
-  command = plan
-  variables {
-    team_id             = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
-    apply_bindings      = []
-    apply_plan_bindings = []
-    plan_bindings       = []
-    runtime_identities = {
-      Release = { bindings = [], ci_origins = [] }
-    }
-  }
-  expect_failures = [var.runtime_identities]
 }
 
 # An apply binding of a ceiling the cluster holds across the cluster, in namespace payments,
@@ -271,7 +239,6 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this
@@ -306,7 +273,6 @@ run "claims_bind_the_apply_account_and_its_plan_identity" {
     plan_bindings       = []
     machine_accounts    = ["builder"]
     ceiling_namespaces  = ["payments"]
-    runtime_identities  = {}
   }
   override_data {
     target = module.kubernetes_role_binding_v1_this.data.kubernetes_all_namespaces.this

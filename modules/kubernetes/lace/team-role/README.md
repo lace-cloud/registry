@@ -9,8 +9,7 @@ account › Kubernetes cluster**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Kubernetes**. A
 Runner plans the Stack and, once the Run's approvals pass, applies it as the
 anchor. The team's connection then uses `apply_account`, its plan identity and
-`plan_account`, and records `runtime_identities`, whose accounts the team's CI
-jobs act as.
+`plan_account`.
 **Change permissions** on the connection page starts a new Run on the same
 Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
 
@@ -36,11 +35,6 @@ so the ServiceAccount and its Secrets sit together there.
   reads no output for it: its name is the apply account's, then `-plan`.
 - **The plan account**, `lace/team-<team_id>-plan`, which a plan on a person's
   machine reads as, holding each of `plan_bindings`.
-- **Each runtime identity's account**, `lace/team-<team_id>-run-<name>` for
-  each of `runtime_identities`, which a CI job of one of the trusted CI origins
-  the identity trusts acts as, holding each of the identity's `bindings`. Its
-  name holds `run-`, so no runtime identity's account is ever named as the
-  apply account, its plan identity or the plan account.
 
 Each binding gives its ServiceAccount one of the cluster's ceilings, the
 ClusterRole `lace:ceiling:<ceiling>` an org admin set when connecting the
@@ -62,7 +56,7 @@ A namespace made after an apply holds its RoleBindings from the next apply.
 The apply account and its plan identity hold the team's claims, each a
 ClusterRoleBinding naming both, since a Runner's plan dry-runs as the plan
 identity and meets the cluster's rules as the apply does. The plan account
-and a runtime identity's account hold none:
+holds none:
 
 - **On each of the team's namespaces that a ceiling names**, every namespace
   in which `apply_bindings` hold a ceiling and that is one of
@@ -101,12 +95,9 @@ You set these when you create the role or change its permissions:
 |---|---|---|
 | `apply_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the apply account holds, each in a namespace, or across the cluster with `namespace` null. |
 | `plan_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the plan account holds, bound the same way. |
-| `runtime_identities` | map(object({ bindings = list(object({ ceiling = string, namespace = string })), ci_origins = list(string) })) | The runtime identities the team's CI jobs act as, by name, a DNS label: the ceilings each one's account holds, bound the same way, and the trusted CI origins whose jobs may act as it, by id. None unless set. |
 
 Lace offers only the cluster's ceilings and checks the choice before the
-module runs; a refusal names the rule the choice breaks. A runtime identity is
-held to its team's ceilings in the namespaces they name, never across the
-whole cluster, and trusts only origins an org admin registered for the team.
+module runs; a refusal names the rule the choice breaks.
 
 The variables whose descriptions start "Derived by Lace" are set by Lace.
 Lace refuses a Stack that sets any of them:
@@ -125,15 +116,16 @@ Lace refuses a Stack that sets any of them:
 | `apply_account` | The name of the apply account, in namespace `lace`. |
 | `plan_account` | The name of the plan account, in namespace `lace`. |
 | `team_namespaces` | Each namespace in which `apply_bindings` hold a ceiling, sorted. |
-| `runtime_identities` | Each runtime identity by name: its account's name in namespace `lace` (`account`) and the origins it trusts, by id (`ci_origins`). |
 
 Lace reads every output off the role Stack's state, and reads none Terraform
 marks sensitive, so each states `sensitive = false`.
 
 ## Version
 
-This module is at 2.0.1. Its major version is 2
+This module is at 3.0.0. Its major version is 3
 ([Semantic Versioning 2.0.0](https://semver.org/): "MAJOR version when you
-make incompatible API changes"): Lace requires its output `team_namespaces`
-and derives its variables `apply_plan_bindings`, `machine_accounts` and
-`ceiling_namespaces`, which no 1.x release has.
+make incompatible API changes"): the inputs a team sets are `apply_bindings`
+and `plan_bindings` alone and its outputs the three above, where every 2.x
+release takes a third input and gives a fourth output. Lace requires its
+output `team_namespaces` and derives its variables `apply_plan_bindings`,
+`machine_accounts` and `ceiling_namespaces`, which no 1.x release has.
