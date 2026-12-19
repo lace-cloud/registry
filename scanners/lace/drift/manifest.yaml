@@ -2,9 +2,9 @@ apiVersion: "1"
 axis: scanner
 author: lace
 name: drift
-version: v1.1.0
+version: v1.1.1
 displayName: Drift Detection
-description: Per-Stack Terraform drift detection for a Stack on any cloud. Surfaces drift events as findings + drift summary snapshots.
+description: Compares each Stack's resources with its Terraform on any cloud; a finding for each that drifted.
 categories:
   - drift
 runtime:

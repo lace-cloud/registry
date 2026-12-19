@@ -2,9 +2,9 @@ apiVersion: "1"
 axis: scanner
 author: lace
 name: cloud-inventory
-version: v1.0.0
+version: v1.0.1
 displayName: Cloud Inventory
-description: The resources of the account that holds the organization's billing, read through its anchor; on AWS, its tagged resources from the Resource Groups Tagging API. Emits the resources inventory and resources.summary snapshots. Requires the cloud account that holds the organization's billing, connected with billing turned on.
+description: The resources Lace finds in the cloud account that holds your organization's billing; on AWS, the ones that carry tags or once did. Needs the cloud account that holds your organization's billing, connected with billing turned on.
 categories:
   - inventory
 runtime:

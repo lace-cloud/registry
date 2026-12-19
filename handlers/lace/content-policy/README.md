@@ -21,5 +21,5 @@ decides who must approve a change; this one decides whether it is allowed at
 all.
 
 See
-[Try a rule before it holds anything](https://lace.cloud/docs/portal/approval-policies#try-a-rule-before-it-holds-anything)
+[The content policy](https://lace.cloud/docs/portal/approval-policies#the-content-policy)
 in the guide.
