@@ -23,15 +23,32 @@ contract: it validates every manifest against its axis when it is published.
 
 ## What the check enforces
 
-`check.yml` runs on every pull request into `develop` or `main` and fails it
-unless each changed manifest:
+`check.yml` runs on every pull request into `develop` (against QA) or `main`
+(against production) and fails it unless each changed manifest:
 
+- for a module, passes `lace module validate` with the verdict
+  `already-lace-style`;
 - passes the registry's publish validator, `lace registry validate`, with its
   README;
-- declares a version the registry does not already hold at the manifest's
-  identity;
-- for a module, passes `lace module validate` with the verdict
-  `already-lace-style`.
+- declares a version that Lace either does not hold and has not withdrawn, or
+  holds with this same content (for a module, the same tree, Bundle and
+  lockfile beside the manifest), which a publish of it answers `unchanged`.
+
+## Lace's defaults
+
+The directories under `agents/lace/`, `handlers/lace/`, `scanners/lace/` and
+`modules/<system>/lace/` are Lace's defaults. `publish.yml` leaves them alone
+(its `skip`): each Lace publishes them from its own deploy, from the copy Lace
+vendors at a commit of this repository. A change to one lands in this order:
+
+1. Push it to a branch here, with a new `version`.
+2. Lace vendors that commit, and its `develop` and then its `main` take it:
+   QA's and then production's deploys publish it.
+3. Open the pull requests into `develop` and then `main`. Each passes its check
+   once the Lace it is checked against holds the version with the same content.
+
+Every other directory, a catalog module among them, publishes to production
+when its change merges into `main`.
 
 ## Review checklist
 
