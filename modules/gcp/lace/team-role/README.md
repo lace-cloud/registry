@@ -59,15 +59,19 @@ every role the request changes is on that list, so a request that changes
 roles on two lists is refused, though each change alone would pass
 ([limits on granting roles](https://docs.cloud.google.com/iam/docs/setting-limits-on-granting-roles)).
 With batching on, its default, the provider gathers the grants it makes to one
-project at the same time into one such request. In `hashicorp/google` 7.46.2,
-the version `.terraform.lock.hcl` pins
+project at the same time into one such request; when Google refuses it, the
+provider sends each grant again on its own, and those pass. Every apply whose
+grants span two lists would so send the project a request Google refuses
+before it succeeds. With batching off, no such request is sent. In
+`hashicorp/google` 7.46.2, the version `.terraform.lock.hcl` pins
 ([source at v7.46.2](https://github.com/hashicorp/terraform-provider-google/tree/v7.46.2)):
 
 - `google/transport/config.go:437-441` starts the batching settings at
   `EnableBatching: true`, and `:460-462` reads `enable_batching` from the
   block;
-- `google/transport/batcher.go:180-183` sends a request on its own only when
-  batching is off;
+- `google/transport/batcher.go:180-183` sends each request on its own when
+  batching is off; with it on, `:276-299` sends the combined request and,
+  when it fails and combines more than one request, sends each again alone;
 - `google/services/resourcemanager/iam_project.go:77-84` builds
   `google_project_iam_member` with `IamWithBatching`;
 - `google/tpgiamresource/resource_iam_member.go:338-340` and `:457-459` hand
