@@ -47,8 +47,9 @@ read roles, and Google holds that.
 
 The module's one provider block, in `providers.tf`, turns off the Google
 provider's request batching and sets nothing else: the credential, and the
-project every request names and bills, come from the Runner's environment for
-the anchor. The module is the role Stack's root, so both leaf modules inherit
+project every request bills, come from the Runner's environment for the
+anchor; each grant names its project itself (`project_id`). The module is the
+role Stack's root, so both leaf modules inherit
 the block
 ([providers within modules](https://developer.hashicorp.com/terraform/language/modules/develop/providers)).
 
@@ -69,9 +70,11 @@ the version `.terraform.lock.hcl` pins
   batching is off;
 - `google/services/resourcemanager/iam_project.go:77-84` builds
   `google_project_iam_member` with `IamWithBatching`;
-- `google/tpgiamresource/resource_iam_member.go:338-343` and `:457-462`
-  create and delete a grant through the batcher when batching is on, and as
-  one read, change and write of the project's policy when it is off.
+- `google/tpgiamresource/resource_iam_member.go:338-340` and `:457-459` hand
+  every grant and every removal to the batcher
+  (`google/tpgiamresource/iam_batching.go:31-43`); with batching off it sends
+  each alone (`batcher.go:180-183`) as one read, change and write of the
+  project's policy (`iam_batching.go:60-74`).
 
 ## Inputs
 
