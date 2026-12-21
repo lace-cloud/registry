@@ -1,0 +1,55 @@
+{
+  "treeHash": "7b391d49db15d403f3d95362681e4c3f47b205368577ffa6e7d6e0a28035bec4",
+  "entries": [
+    {
+      "rel": "README.md",
+      "size": 3129,
+      "sha256": "79cdacd9a3a4202c913d48c4366bbc95a35fad3e5b40130bcdcadc8d73914305"
+    },
+    {
+      "rel": "main.tf",
+      "size": 60,
+      "sha256": "83de7f2b037a71a70974506eecddeca6c7d794fe467cfdc1146d1ebd496999ba"
+    },
+    {
+      "rel": "manifest.yaml",
+      "size": 535,
+      "sha256": "9cac7640a9a6c0cba892e46f3deb4e4966ce5940196be6b3bdc7e98a9689df20"
+    },
+    {
+      "rel": "outputs.tf",
+      "size": 350,
+      "sha256": "35731ded1002a720daaf2314d3f6080075c6a8688d91c8cf9961d65074634355"
+    },
+    {
+      "rel": "this/main.tf",
+      "size": 281,
+      "sha256": "b857b21a0fce71be08bb3bcd39cc548bc0b4582d90c633b7f881a7901ecf5896"
+    },
+    {
+      "rel": "this/outputs.tf",
+      "size": 107,
+      "sha256": "80a9faaa45cca35dc1ea04d5a8a2d43511e36f5a721034b260873f9cf20e1837"
+    },
+    {
+      "rel": "this/variables.tf",
+      "size": 44,
+      "sha256": "836db3b374ada0abd1635aa0a5b0e191c25116cf3fda29844afda3001cd2b213"
+    },
+    {
+      "rel": "this/versions.tf",
+      "size": 120,
+      "sha256": "386dfc861086cf323ba7a8a5d99b456bb03d12bc52bb76bc364fd33cbfe10ba9"
+    },
+    {
+      "rel": "variables.tf",
+      "size": 385,
+      "sha256": "a1d5049a66ecf7f07c7a1360c4a7fd8c7214257cdce4326e62f33c464b1e88a2"
+    },
+    {
+      "rel": "versions.tf",
+      "size": 150,
+      "sha256": "fdba67c7c68bdcd093e8cd879fa81f37f93bc96364ca61b4df07cf7c2feb6199"
+    }
+  ]
+}
