@@ -30,9 +30,11 @@ A scanner, handler or agent is a directory `<axis>/<author>/<name>/` holding
 `manifest.yaml` and `README.md`; Lace's defaults live under `<axis>/lace/`. A
 module is a directory under its system's, `modules/<system>/`, holding
 `manifest.yaml`, `README.md` and its `*.tf` files, as in
-`modules/aws/lace/team-role/`. Its manifest names it, not its path. Lace's
-default modules live under `modules/<system>/lace/`; the catalog modules under
-`modules/<system>/<service>/<resource>/`.
+`modules/aws/lace/deployment-role/`. Its manifest names it and its version, not
+its path, so an earlier version of a module can sit in a directory of its own
+beside the current one, as `modules/gcp/lace/deployment-role-v2.0.0/` does.
+Lace's default modules live under `modules/<system>/lace/`; the catalog modules
+under `modules/<system>/<service>/<resource>/`.
 
 ## Workflows
 
@@ -123,8 +125,8 @@ The system is part of a module's identity. A scanner, handler or agent is
 and each such address has its own versions, as Terraform's
 [module registry protocol](https://developer.hashicorp.com/terraform/internals/module-registry-protocol)
 has it. So one module name carries a version line for each system it is
-written for: `lace/team-role` has one for each of `aws`, `gcp`, `linode` and
-`kubernetes`.
+written for: `lace/deployment-role` has one for each of `aws`, `cloudflare`,
+`gcp`, `kubernetes` and `linode`.
 
 The publish endpoint validates each manifest against its axis when it is
 published; the [registry docs](https://lace.cloud/docs/registry) list what each
