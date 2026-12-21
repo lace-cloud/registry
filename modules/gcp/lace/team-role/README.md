@@ -8,8 +8,9 @@ project's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Google Cloud project**, by applying the Terraform Lace generates for
 it. A team admin creates the role from **New connection › Google Cloud**. A
 Runner plans the Stack and, once any approval passes, applies it as the anchor. The anchor's Project IAM
-Admin grant on the project lets it grant the ceiling's roles and Lace's read
-roles alone, which Google holds, but to any member
+Admin grants on the project let it grant the ceiling's roles and Lace's read
+roles alone, which Google holds, but to any member. Each of those grants names
+a list of at most ten roles, Google's limit for one list
 ([limits on granting roles](https://docs.cloud.google.com/iam/docs/setting-limits-on-granting-roles)).
 So a job holding the anchor could give any team's roles to anyone, and the
 Stack's jobs run only on Lace's managed Runners or on a Runner an org admin
@@ -42,8 +43,42 @@ alone and leaves another role's, even on the same project roles.
 Every project role the anchor grants is one of the ceiling's roles or Lace's
 read roles, and Google holds that.
 
-The module declares no provider block: the Runner's credential for the anchor
-names the project that every request bills.
+## Provider configuration
+
+The module's one provider block, in `providers.tf`, turns off the Google
+provider's request batching and sets nothing else: the credential, and the
+project every request bills, come from the Runner's environment for the
+anchor; each grant names its project itself (`project_id`). The module is the
+role Stack's root, so both leaf modules inherit
+the block
+([providers within modules](https://developer.hashicorp.com/terraform/language/modules/develop/providers)).
+
+Batching is off so that each grant is a request of its own, which changes one
+role. Google admits a request through one of the anchor's lists only when
+every role the request changes is on that list, so a request that changes
+roles on two lists is refused, though each change alone would pass
+([limits on granting roles](https://docs.cloud.google.com/iam/docs/setting-limits-on-granting-roles)).
+With batching on, its default, the provider gathers the grants it makes to one
+project at the same time into one such request; when Google refuses it, the
+provider sends each grant again on its own, and those pass. Every apply whose
+grants span two lists would so send the project a request Google refuses
+before it succeeds. With batching off, no such request is sent. In
+`hashicorp/google` 7.46.2, the version `.terraform.lock.hcl` pins
+([source at v7.46.2](https://github.com/hashicorp/terraform-provider-google/tree/v7.46.2)):
+
+- `google/transport/config.go:437-441` starts the batching settings at
+  `EnableBatching: true`, and `:460-462` reads `enable_batching` from the
+  block;
+- `google/transport/batcher.go:180-183` sends each request on its own when
+  batching is off; with it on, `:276-299` sends the combined request and,
+  when it fails and combines more than one request, sends each again alone;
+- `google/services/resourcemanager/iam_project.go:77-84` builds
+  `google_project_iam_member` with `IamWithBatching`;
+- `google/tpgiamresource/resource_iam_member.go:338-340` and `:457-459` hand
+  every grant and every removal to the batcher
+  (`google/tpgiamresource/iam_batching.go:31-43`); with batching off it sends
+  each alone (`batcher.go:180-183`) as one read, change and write of the
+  project's policy (`iam_batching.go:60-74`).
 
 ## Inputs
 
