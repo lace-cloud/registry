@@ -108,3 +108,34 @@ run "accounts_hold_the_roles_outputs" {
     error_message = "A role naming accounts outputs another identity than its write account, or another read account."
   }
 }
+
+# The root's provider configuration, read from its file. The mock provider above stands in for
+# the module's own `provider "google"` block in every run: a provider the test passes in is an
+# external provider of the plan (terraform v1.15.8 internal/moduletest/graph/plan.go:134,
+# fetched 2026-12-20T22:45Z), added to the graph first, and the configuration's block of the
+# same address is then not added (internal/terraform/transform_provider.go:19-28, :531,
+# :607-620), so no plan here shows the block, and the file is what a Run's Terraform reads.
+# `file` reads relative to the directory `terraform test` runs in, the module's root
+# (internal/terraform/evaluate.go:101), and is not one of the functions a plan leaves unknown
+# (internal/lang/functions.go:20-24). Breaks when the block turns batching back on or is
+# removed, so the provider joins the grants it makes at the same time into one request, which
+# Google refuses when its roles sit on two of the anchor's lists; and when the block sets
+# anything else, which the Runner's environment for the anchor sets.
+run "each_grant_is_its_own_request" {
+  command = plan
+  variables {
+    name    = "deployer"
+    org_id  = "org_0b6f2a4e1c3d4e5f8a9b0c1d2e3f4a5b"
+    team_id = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
+  }
+  assert {
+    condition     = file("${path.module}/providers.tf") == <<-EOT
+      provider "google" {
+        batching {
+          enable_batching = false
+        }
+      }
+    EOT
+    error_message = "The root's provider configuration is not batching off alone: the provider may join grants on two of the anchor's lists into one request Google refuses, or set what the Runner's environment sets."
+  }
+}
