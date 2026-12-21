@@ -9,6 +9,6 @@ categories: [iam, security, identity]
 configSchema:
   type: object
   additionalProperties: true
-authors: ["Lace Team <team@lace.cloud>"]
+authors: ["Lace Team <vijay@lace.cloud>"]
 bundle:
   system: gcp
