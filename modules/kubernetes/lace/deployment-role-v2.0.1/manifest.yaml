@@ -1,0 +1,14 @@
+apiVersion: '1'
+axis: module
+author: lace
+name: deployment-role
+version: v2.0.1
+displayName: "Deployment Role"
+description: "A Lace deployment's Kubernetes ServiceAccounts in a cluster: one the deployment's Runs apply as, its plan identity a Runner's plan dry-runs as, one a person's plan reads as and one for each runtime identity the deployment's CI jobs act as, each bound only to the cluster's ceiling roles, and the claims of the apply account and its plan identity on the deployment's namespaces and machine accounts"
+categories: [iam, security, identity]
+configSchema:
+  type: object
+  additionalProperties: true
+authors: ["Lace Team <vijay@lace.cloud>"]
+bundle:
+  system: kubernetes

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "5",
+  "treeHash": "5d7515e8595fc5b3ab0e6e9ffcc2075dd5f1de0ce522509f0efe3cb9378f89b4",
+  "verdict": "already-lace-style",
+  "certifierVersion": "v2.86.0",
+  "bundle": {
+    "length": 12571,
+    "sha256": "f8299d49976acf0d866a22db9f4dd22f2ea83fd6322bfc37f2c1e7333030bf35"
+  },
+  "modules": [],
+  "reasons": [],
+  "residuals": []
+}

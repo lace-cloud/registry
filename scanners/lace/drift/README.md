@@ -39,8 +39,9 @@ cloud:
   allow it. A write made through assumed roles is followed back to the session
   it came from.
 - On Google Cloud, the project's Admin Activity and System Event audit logs,
-  read as the service account the team's Runs apply as, with an access token
-  whose only scope is reading logs. The team's role Stack grants that account
+  read as the identity the deployment's Runs apply as (its role's principal
+  set, or the write account the role names), with an access token whose only
+  scope is reading logs. The deployment's role Stack grants that identity
   `roles/logging.viewer` on the project; a role without it names no one and
   says Lace may not read the project's audit logs. Both logs are always
   written, whatever the project's logging settings.
