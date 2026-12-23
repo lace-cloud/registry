@@ -1,5 +1,5 @@
 {
-  "treeHash": "f6dfc3bc1f192ffb6d069d9fb6ce0b2b279ccae115fcf1a4a86847cba9232407",
+  "treeHash": "10bd216b9143f579540f7710f3d1190ed0d678e8601f88e3b230fb8f99644aa4",
   "entries": [
     {
       "rel": "README.md",
@@ -14,12 +14,12 @@
     {
       "rel": "manifest.yaml",
       "size": 551,
-      "sha256": "c4e73357b17c969d882de8518710a6c0618a8db38b5576f476979ce5c7f9b2fa"
+      "sha256": "e69ab303ffe0e3748991cc94702dee4a5ab987ea6e82ab15a57da725ff393fcc"
     },
     {
       "rel": "outputs.tf",
-      "size": 477,
-      "sha256": "1a35d1f0bd1b6e98dd3373795465a416ffea0ffb70d199066f7717ea5e5a15c7"
+      "size": 455,
+      "sha256": "6564f0392557bd242850df91d248c5dae738d8b750f6ac442b1b67d397adda24"
     },
     {
       "rel": "providers.tf",

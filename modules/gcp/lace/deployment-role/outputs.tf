@@ -4,7 +4,7 @@ output "identity" {
   sensitive   = false
 }
 output "read_account" {
-  description = "The read account's email, which a plan on a person's machine reads as, where the role names accounts; null otherwise"
+  description = "The read account's email, which a plan reads as, where the role names accounts; null otherwise"
   value       = module.this.read_account
   sensitive   = false
 }
