@@ -1,11 +1,10 @@
 locals {
   # Each account's bindings by its key, which ends its name, team-<deployment_id>-<key>: the apply
-  # account, its plan identity and the plan account. Lace names the plan identity from the
-  # apply account's name, with -plan after it, so its key is the apply account's, then -plan.
+  # account and its plan identity. Lace names the plan identity from the apply account's name,
+  # with -plan after it, so its key is the apply account's, then -plan.
   accounts = {
     apply        = var.apply_bindings
     "apply-plan" = var.apply_plan_bindings
-    plan         = var.plan_bindings
   }
   # A binding listed twice is one grant, made once.
   bindings = distinct(flatten([
