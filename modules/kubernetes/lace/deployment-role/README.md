@@ -130,4 +130,4 @@ bindings, which that state holds and this configuration does not
 configuration."), and keeps the apply account and its plan identity, at the
 resource addresses a 3.x release gives them. Lace requires its output
 `team_namespaces` and derives its variables `apply_plan_bindings`,
-`machine_accounts` and `ceiling_namespaces`, which no 1.x release has.
+`machine_accounts` and `ceiling_namespaces`.
