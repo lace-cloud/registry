@@ -2,9 +2,9 @@ apiVersion: '1'
 axis: module
 author: lace
 name: deployment-role
-version: v3.0.2
+version: v3.1.0
 displayName: "Deployment Role"
-description: "A Lace deployment's AWS IAM role: trusted to the deployment's Lace tokens, held inside the account's permissions boundary, with the deployment's policies and an optional chaos role for Lace's tag faults and AWS FIS experiments"
+description: "A Lace deployment's AWS IAM role: trusted to the deployment's Lace tokens, held inside the account's permissions boundary, with the deployment's policies, a plan role its plans and drift scans read as, and an optional chaos role for Lace's tag faults and AWS FIS experiments"
 categories: [iam, security, identity]
 configSchema:
   type: object
