@@ -1,5 +1,5 @@
 variable "boundary_arn" {
-  description = "Derived by Lace. The permissions boundary created when an org admin connected the account. Both roles carry it, so no policy grants past the account's ceiling."
+  description = "Derived by Lace. The permissions boundary created when an org admin connected the account. Every role this module makes carries it, so no policy grants past the account's ceiling."
   type        = string
 }
 variable "chaos" {
@@ -32,7 +32,7 @@ variable "issuer_host" {
   type        = string
 }
 variable "name" {
-  description = "The name of the deployment's role in IAM. The chaos role is <name>-chaos."
+  description = "The name of the deployment's role in IAM. The plan role is <name>-plan, and the chaos role <name>-chaos."
   type        = string
 }
 variable "oidc_audiences" {
@@ -48,7 +48,7 @@ variable "org_id" {
   type        = string
 }
 variable "policy_arns" {
-  description = "The IAM policy ARNs attached to the role: the preset's, or your own when the preset is custom."
+  description = "The IAM policy ARNs attached to the role and to its plan role: the preset's, or your own when the preset is custom."
   type        = list(string)
   default     = []
 }

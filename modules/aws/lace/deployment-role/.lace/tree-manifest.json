@@ -1,10 +1,10 @@
 {
-  "treeHash": "e1961b6004699213e756aa93ee3a2b0cc21fa84c35ee1c24613de22566a2507d",
+  "treeHash": "539242dd888de8937de80a15ec2add8ef979ac5f093bd47bc867f4abf90bee0b",
   "entries": [
     {
       "rel": "README.md",
-      "size": 6403,
-      "sha256": "f29fe6e7a693fa4022ec319ae69febbd18413aadbeb3214d07859d24db1cd67f"
+      "size": 7271,
+      "sha256": "af2803cadb96a37ff640d734a7725f9a8614d273445d38863b2f2c4f55db304f"
     },
     {
       "rel": "main.tf",
@@ -13,13 +13,13 @@
     },
     {
       "rel": "manifest.yaml",
-      "size": 513,
-      "sha256": "f65c473bbdee7d9e8ed1556cec0f03c056c0c31df8e1b06a1f81b2ca59d11b18"
+      "size": 561,
+      "sha256": "6851dd857612c2698b57802cfe4274e5670c9f40a137c4ede7c2263c1de282ef"
     },
     {
       "rel": "outputs.tf",
-      "size": 422,
-      "sha256": "8fb644949138281311994fb1035dd80a9cd5387cda679c21c0f74c3b2812b6ff"
+      "size": 600,
+      "sha256": "7f915d31398ab74483b90bc27ef5b1d7b3501f90af7d26df5d8baeef8f25318c"
     },
     {
       "rel": "this/chaos/aws_iam_role_chaos/main.tf",
@@ -108,13 +108,68 @@
     },
     {
       "rel": "this/main.tf",
-      "size": 1312,
-      "sha256": "a513c502084837ab8e1a3c86297f9f93e297df2b2cd81de99d185c81ebf816dc"
+      "size": 1555,
+      "sha256": "97d1571dcafb325f5c5dc46d68fe936383ea438e335c21662f53c921da0b62bd"
     },
     {
       "rel": "this/outputs.tf",
-      "size": 383,
-      "sha256": "a0235f8d1808573d6088bd1641d2df254298e836dec119be74c088552d40496b"
+      "size": 436,
+      "sha256": "75e3274e6ba5eb8834ead4dd67a489f41ba4f9b3d7881d2d64e2baac320b0156"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_plan/main.tf",
+      "size": 203,
+      "sha256": "9d2a402570559c9236fbf876275b5eb55cfa66f960d21c26a790418eaba4ab55"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_plan/outputs.tf",
+      "size": 95,
+      "sha256": "b48636ef1b93fe9f373ae911cd951bdc1fe73f61041cc932eab0c91ad14d100d"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_plan/variables.tf",
+      "size": 102,
+      "sha256": "ffbe6de17a49fdca8b44bcd4e8bc04db8e26a8e0484f172def1cba30a1c1663f"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_plan/versions.tf",
+      "size": 127,
+      "sha256": "9ae8b5ac5ac95a3c2e6254ff96b7c1042b54ab237c4aa510eefac4805356eb78"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_policy_attachment_plan/main.tf",
+      "size": 146,
+      "sha256": "33a9ece389f27dc548782d8cdc1b1cca9853df2b573995e2b59db9d03f2380b9"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_policy_attachment_plan/variables.tf",
+      "size": 47,
+      "sha256": "716a6ffd5d3c6466f7d2d03ec406387be9dcd55449658a5bb6091befa0f39cbc"
+    },
+    {
+      "rel": "this/plan/aws_iam_role_policy_attachment_plan/versions.tf",
+      "size": 127,
+      "sha256": "9ae8b5ac5ac95a3c2e6254ff96b7c1042b54ab237c4aa510eefac4805356eb78"
+    },
+    {
+      "rel": "this/plan/main.tf",
+      "size": 409,
+      "sha256": "b588ea9b9458c3bf4ef9dcef6f2af27abb5c513e1e1e4512b651b86a5464aefe"
+    },
+    {
+      "rel": "this/plan/outputs.tf",
+      "size": 56,
+      "sha256": "8e1543f4fe7d44653f5f916047ae9c0f46eef4c220e99f79b073257a0715a88f"
+    },
+    {
+      "rel": "this/plan/variables.tf",
+      "size": 129,
+      "sha256": "9db80054580a17476d55e2b3ffd1e5472dc319b2c4ab8656d39c719b9123a530"
+    },
+    {
+      "rel": "this/plan/versions.tf",
+      "size": 127,
+      "sha256": "9ae8b5ac5ac95a3c2e6254ff96b7c1042b54ab237c4aa510eefac4805356eb78"
     },
     {
       "rel": "this/this/aws_iam_role_policy_attachment_this/main.tf",
@@ -183,8 +238,8 @@
     },
     {
       "rel": "variables.tf",
-      "size": 2788,
-      "sha256": "ce73757775eb177916e26205b107e5173efdf9f4bdcabb7a16417fc8f25ffc06"
+      "size": 2860,
+      "sha256": "382b40f5cc6f18735906faf4ae4ff90d0d58d59a4dbb6c1b0e9b9e43e9fcd768"
     },
     {
       "rel": "versions.tf",

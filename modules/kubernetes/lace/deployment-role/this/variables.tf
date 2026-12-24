@@ -19,9 +19,3 @@ variable "deployment_id" {
 variable "machine_accounts" {
   type = list(string)
 }
-variable "plan_bindings" {
-  type = list(object({
-    ceiling   = string
-    namespace = string
-  }))
-}

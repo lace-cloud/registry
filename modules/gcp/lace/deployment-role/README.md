@@ -32,7 +32,7 @@ one role and leaving every other member of that role as it is:
   role's Lace tokens federate as:
   - each of `roles` and `observer_roles`, to `executor_member`, which the
     deployment's Runs apply as;
-  - each of `planner_roles`, to `planner_member`, which a plan reads as. They
+  - each of `planner_roles`, to `planner_member`, which a plan or a scan reads as. They
     read and never write.
 - **Where the role names accounts**, to the two service accounts an org admin
   made in the project for this role alone, for the products Google serves only

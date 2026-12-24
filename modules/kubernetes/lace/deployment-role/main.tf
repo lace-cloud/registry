@@ -5,5 +5,4 @@ module "this" {
   ceiling_namespaces  = var.ceiling_namespaces
   deployment_id       = var.deployment_id
   machine_accounts    = var.machine_accounts
-  plan_bindings       = var.plan_bindings
 }
