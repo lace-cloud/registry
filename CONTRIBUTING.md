@@ -13,9 +13,9 @@ modules/<system>/…/manifest.yaml
 
 `<axis>` is one of `scanners`, `handlers` or `agents`, and `<author>` is
 `lace`. A module sits under its system's directory, `modules/<system>/`, as in
-`modules/aws/lace/team-role/`, and carries its `*.tf` files beside
-`manifest.yaml` and `README.md`; its manifest names it, not its path. Every
-other axis is a manifest and a README.
+`modules/aws/lace/deployment-role/`, and carries its `*.tf` files beside
+`manifest.yaml` and `README.md`; its manifest names it and its version, not its
+path. Every other axis is a manifest and a README.
 
 What each axis's manifest must declare is in the
 [registry docs](https://lace.cloud/docs/registry). The publish endpoint is the
@@ -54,8 +54,10 @@ when its change merges into `main`.
 
 - [ ] The check passes.
 - [ ] Each artifact's identity is unique across the repository:
-      `(axis, author, name)`, and for a module `(author, name, system)`, its
-      system being the manifest's `bundle.system`.
+      `(axis, author, name)`; for a module, each release is:
+      `(author, name, system, version)`, its system being the manifest's
+      `bundle.system`, so a module's earlier versions may each sit in a
+      directory of their own.
 - [ ] `README.md` sits beside `manifest.yaml` and explains what the artifact does
       and how to configure it.
 - [ ] No secrets, credentials or customer data in any manifest or README.

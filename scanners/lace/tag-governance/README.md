@@ -16,9 +16,10 @@ lacks, whether its team code is unregistered, and its tags. A missing required
 tag is `medium`, and an unregistered team code `low`. Its URI is
 `tag-violation://<provider>/<cloud id>`.
 
-A finding belongs to the team its `team` tag's code is registered to. When the
-tag is missing or its code is unregistered, it belongs to the team whose
-connection reaches the resource's account.
+A finding belongs to the deployment of the Stack its Binding names, and is
+about a resource that deployment reaches: one its Stacks manage, or one in an
+account its connections reach. A Binding on a Stack that lies in no deployment
+reaches the whole organization.
 
 It reads the resources other Scanners record, with their tags, so with no
 inventory it raises nothing. It needs no billing account.
