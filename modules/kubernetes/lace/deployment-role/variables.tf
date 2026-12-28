@@ -18,18 +18,11 @@ variable "ceiling_namespaces" {
   default     = []
 }
 variable "deployment_id" {
-  description = "Derived by Lace. The Lace deployment that owns the role: its ServiceAccounts are named team-<deployment_id>-apply, team-<deployment_id>-apply-plan and team-<deployment_id>-plan."
+  description = "Derived by Lace. The Lace deployment that owns the role: its ServiceAccounts are named team-<deployment_id>-apply and team-<deployment_id>-apply-plan."
   type        = string
 }
 variable "machine_accounts" {
   description = "Derived by Lace. The machine accounts the deployment may run the cluster's machines as: each the cluster's connection lists that one of the deployment's connections to the account hosting the cluster may act as."
   type        = list(string)
   default     = []
-}
-variable "plan_bindings" {
-  description = "Bindings for the plan account, which a plan on a person's machine reads as, each shaped as in apply_bindings."
-  type = list(object({
-    ceiling   = string
-    namespace = string
-  }))
 }

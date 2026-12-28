@@ -8,10 +8,9 @@ cluster's anchor: the access an org admin gave Lace with **Connect a cloud
 account › Kubernetes cluster**, by applying the Terraform Lace generates for it.
 A deployment admin creates the role from **New connection › Kubernetes**. A
 Runner plans the Stack and, once the Run's approvals pass, applies it as the
-anchor. The deployment's connection then uses `apply_account`, its plan identity
-and `plan_account`. **Change permissions** on the connection page starts a new
-Run on the same Stack, and **Destroy the role**, after disconnecting, starts a
-destroy Run.
+anchor. The deployment's connection then uses `apply_account` and its plan
+identity. **Change permissions** on the connection page starts a new Run on the
+same Stack, and **Destroy the role**, after disconnecting, starts a destroy Run.
 
 ## What it creates
 
@@ -34,8 +33,6 @@ so the ServiceAccount and its Secrets sit together there.
   (`create`, `update` and `patch`) and `escalate` and `bind`. The cluster's
   admission rule refuses this account every write that is not a dry run. Lace
   reads no output for it: its name is the apply account's, then `-plan`.
-- **The plan account**, `lace/team-<deployment_id>-plan`, which a plan on a
-  person's machine reads as, holding each of `plan_bindings`.
 
 Each binding gives its ServiceAccount one of the cluster's ceilings, the
 ClusterRole `lace:ceiling:<ceiling>` an org admin set when connecting the
@@ -56,8 +53,7 @@ A namespace made after an apply holds its RoleBindings from the next apply.
 
 The apply account and its plan identity hold the deployment's claims, each a
 ClusterRoleBinding naming both, since a Runner's plan dry-runs as the plan
-identity and meets the cluster's rules as the apply does. The plan account
-holds none:
+identity and meets the cluster's rules as the apply does:
 
 - **On each of the deployment's namespaces that a ceiling names**, every
   namespace in which `apply_bindings` hold a ceiling and that is one of
@@ -95,7 +91,6 @@ You set these when you create the role or change its permissions:
 | Variable | Type | What it does |
 |---|---|---|
 | `apply_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the apply account holds, each in a namespace, or across the cluster with `namespace` null. |
-| `plan_bindings` | list(object({ ceiling = string, namespace = string })) | The ceilings the plan account holds, bound the same way. |
 
 Lace offers only the cluster's ceilings and checks the choice before the
 module runs; a refusal names the rule the choice breaks.
@@ -115,7 +110,6 @@ Lace refuses a Stack that sets any of them:
 | Output | Value |
 |---|---|
 | `apply_account` | The name of the apply account, in namespace `lace`. |
-| `plan_account` | The name of the plan account, in namespace `lace`. |
 | `team_namespaces` | Each namespace in which `apply_bindings` hold a ceiling, sorted. |
 
 Lace reads every output off the role Stack's state, and reads none Terraform
@@ -123,10 +117,17 @@ marks sensitive, so each states `sensitive = false`.
 
 ## Version
 
-This module is at 3.0.0. Its major version is 3
+This module is at 4.0.0. Its major version is 4
 ([Semantic Versioning 2.0.0](https://semver.org/): "MAJOR version when you make
-incompatible API changes"): the inputs a deployment sets are `apply_bindings`
-and `plan_bindings` alone and its outputs the three above, where every 2.x
-release takes a third input and gives a fourth output. Lace requires its output
+incompatible API changes"): the input a deployment sets is `apply_bindings`
+alone and its outputs the two above, where every 3.x release also takes
+`plan_bindings` and gives `plan_account`, for a third ServiceAccount,
+`team-<deployment_id>-plan`. This release makes no such account, so its apply
+over a role Stack a 3.x release applied destroys that ServiceAccount and its
+bindings, which that state holds and this configuration does not
+([Resource behavior](https://developer.hashicorp.com/terraform/language/resources/behavior):
+"Destroys resources that exist in the state but no longer exist in the
+configuration."), and keeps the apply account and its plan identity, at the
+resource addresses a 3.x release gives them. Lace requires its output
 `team_namespaces` and derives its variables `apply_plan_bindings`,
-`machine_accounts` and `ceiling_namespaces`, which no 1.x release has.
+`machine_accounts` and `ceiling_namespaces`.

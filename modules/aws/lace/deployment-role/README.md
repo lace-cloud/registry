@@ -23,6 +23,16 @@ permissions** on the connection page starts a new Run on the same Stack, and
   - `<issuer_host>:sub` must match `org:<org_id>:team:<deployment_id>:*`, so
     only this deployment's Lace tokens can assume it.
 - **One policy attachment for each ARN in `policy_arns`.**
+- **A plan role**, named `<name>-plan`, with the same path, boundary and
+  trust, and its own attachment of each ARN in `policy_arns`. Every plan and
+  drift scan of the deployment's Stacks reads as this role, in a session Lace
+  holds to read-only session policies, so it reads what the deployment's role
+  may read and writes nothing. It is an IAM role of its own: an EKS cluster
+  maps an IAM principal to Kubernetes permissions through an access entry or
+  its `aws-auth` ConfigMap
+  ([access entries](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html),
+  [aws-auth](https://docs.aws.amazon.com/eks/latest/userguide/auth-configmap.html)),
+  so a cluster grants the plan role nothing unless someone maps it.
 - **A chaos role** when `chaos` is `tags` or `fis`, named `<name>-chaos`, with
   the same path, boundary and trust. Its inline policy `lace-chaos-actuation`
   grants `chaos_actions` on `*`, the calls Lace's tag faults make. With `fis` it
@@ -83,7 +93,7 @@ You set these four when you create the role or change its permissions:
 |---|---|---|---|
 | `name` | string | | The role's name in IAM. |
 | `policy_preset` | string | | The permission preset you picked. Lace resolves it to `policy_arns`; with `custom`, `policy_arns` are your own. |
-| `policy_arns` | list(string) | `[]` | The IAM policy ARNs attached to the role. |
+| `policy_arns` | list(string) | `[]` | The IAM policy ARNs attached to the role and to its plan role. |
 | `chaos` | string | `"none"` | `none`, `tags` or `fis`. |
 
 Lace offers only the presets inside the account's ceiling. Whatever
@@ -108,5 +118,6 @@ that sets one:
 | Output | Value |
 |---|---|
 | `role_arn` | The ARN of the deployment's role. |
+| `plan_role_arn` | The ARN of the plan role, which every plan and drift scan of the deployment's Stacks reads as. |
 | `chaos_role_arn` | The ARN of the chaos role, or null when `chaos` is `none`. |
 | `chaos_role_actions` | The actions the chaos role's policies grant, read back from the policies applied, or null when `chaos` is `none`. |

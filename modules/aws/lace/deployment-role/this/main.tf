@@ -9,6 +9,14 @@ module "chaos" {
   name               = var.name
   path               = local.path
 }
+module "plan" {
+  source             = "./plan"
+  assume_role_policy = local.assume_role_policy
+  boundary_arn       = var.boundary_arn
+  name               = var.name
+  path               = local.path
+  policy_arns        = var.policy_arns
+}
 module "this" {
   source             = "./this"
   assume_role_policy = local.assume_role_policy

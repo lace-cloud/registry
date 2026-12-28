@@ -30,7 +30,6 @@ run "first_deployment_claims_shared" {
     deployment_id       = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
     apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
   }
@@ -57,7 +56,6 @@ run "second_deployment_claims_shared" {
     deployment_id       = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
     apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
   }
@@ -80,7 +78,6 @@ run "first_deployment_leaves_shared" {
     deployment_id       = "0b6f2a4e-1c3d-4e5f-8a9b-0c1d2e3f4a5b"
     apply_bindings      = []
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
   }
@@ -104,7 +101,6 @@ run "second_deployment_still_claims_shared" {
     deployment_id       = "7d8e9f0a-1b2c-4d3e-9f4a-5b6c7d8e9f0a"
     apply_bindings      = [{ ceiling = "deployer", namespace = "shared" }]
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
   }
@@ -134,7 +130,6 @@ run "claims_before_the_namespace_exists" {
       { ceiling = "deployer", namespace = "y" },
     ]
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["x", "y"]
   }
@@ -169,7 +164,6 @@ run "binds_in_the_namespace_once_it_exists" {
       { ceiling = "deployer", namespace = "y" },
     ]
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["x", "y"]
   }
@@ -183,13 +177,14 @@ run "binds_in_the_namespace_once_it_exists" {
   }
 }
 
-# A deployment's role with bindings for its apply account, its plan twin and its plan
-# account: exactly three ServiceAccounts, each named team-<deployment_id>-<key>. Breaks when
-# the module makes an account beyond the three Lace mints tokens for, which would hold the
-# deployment's ceilings with no Run behind it, or names one otherwise than Lace reads it.
-run "makes_the_three_accounts_alone" {
+# A deployment's role with bindings for its apply account and its plan twin: exactly two
+# ServiceAccounts, each named team-<deployment_id>-<key>. Breaks when the module makes an
+# account beyond the two Lace mints tokens for, such as team-<deployment_id>-plan, which
+# would hold the deployment's ceilings with no job behind it, or names one otherwise than
+# Lace reads it.
+run "makes_the_two_accounts_alone" {
   command   = plan
-  state_key = "three_accounts"
+  state_key = "two_accounts"
   module {
     source = "./this"
   }
@@ -197,7 +192,6 @@ run "makes_the_three_accounts_alone" {
     deployment_id       = "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
     apply_bindings      = [{ ceiling = "deployer", namespace = "apps" }]
     apply_plan_bindings = [{ ceiling = "deployer:dry-run", namespace = "apps" }]
-    plan_bindings       = [{ ceiling = "reader", namespace = "apps" }]
     machine_accounts    = []
     ceiling_namespaces  = ["apps"]
   }
@@ -209,17 +203,14 @@ run "makes_the_three_accounts_alone" {
     condition = toset([for account in module.kubernetes_service_account_v1_this.this : account.metadata[0].name]) == toset([
       "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-apply",
       "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-apply-plan",
-      "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-plan",
     ])
-    error_message = "The role makes other ServiceAccounts than the apply account, its plan identity and the plan account."
+    error_message = "The role makes other ServiceAccounts than the apply account and its plan identity."
   }
+  # Breaks when the module binds a ceiling to any ServiceAccount but the apply account and its
+  # plan identity, so a ceiling is held by an account no job of the deployment acts as.
   assert {
-    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["apps/apply:deployer", "apps/apply-plan:deployer:dry-run", "apps/plan:reader"])
-    error_message = "The role does not bind each of its three accounts to its ceiling in apps, and nothing else."
-  }
-  assert {
-    condition     = output.plan_account == "team-9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d-plan"
-    error_message = "The role outputs another plan account than team-<deployment_id>-plan."
+    condition     = toset(keys(module.kubernetes_role_binding_v1_this.this)) == toset(["apps/apply:deployer", "apps/apply-plan:deployer:dry-run"])
+    error_message = "The role does not bind each of its two accounts to its ceiling in apps, and nothing else."
   }
 }
 
@@ -237,7 +228,6 @@ run "binds_in_a_namespace_no_ceiling_names_without_a_claim" {
     deployment_id       = "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"
     apply_bindings      = [{ ceiling = "reader", namespace = "payments" }]
     apply_plan_bindings = []
-    plan_bindings       = []
     machine_accounts    = []
     ceiling_namespaces  = ["shared"]
   }
@@ -271,7 +261,6 @@ run "claims_bind_the_apply_account_and_its_plan_identity" {
     deployment_id       = "2d4f6a8c-0e1f-4a2b-9c3d-4e5f6a7b8c9d"
     apply_bindings      = [{ ceiling = "deployer", namespace = "payments" }]
     apply_plan_bindings = [{ ceiling = "deployer:dry-run", namespace = "payments" }]
-    plan_bindings       = []
     machine_accounts    = ["builder"]
     ceiling_namespaces  = ["payments"]
   }
